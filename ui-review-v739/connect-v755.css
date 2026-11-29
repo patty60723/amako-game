@@ -64,3 +64,10 @@ body[data-app=social] .mail-row .face{width:48px;height:48px}
 
 body[data-app=social] .mail-row[data-unread=true] strong{font-weight:700}body[data-app=social] .mail-row[data-unread=false] strong{font-weight:400}body[data-app=social] .mail-row .dot{background:#bc4d43}
 .feed-end{padding:24px 12px;text-align:center;font-size:.75em;color:var(--muted)}.feed-end[hidden]{display:none}
+
+/* Editorial cards own their text inset; ordinary posts put it in their buttons. */
+body[data-app=social] .post.discovery-card{padding:18px 20px}
+body[data-app=social] .discovery-card>.eyebrow{display:block;margin:0}
+body[data-app=social] .discovery-card>h3{margin:10px 0 12px;line-height:1.5}
+body[data-app=social] .discovery-card>p{margin:0;line-height:1.7;overflow-wrap:anywhere}
+@media(max-width:600px){body[data-app=social] .post.discovery-card{padding:16px}}
