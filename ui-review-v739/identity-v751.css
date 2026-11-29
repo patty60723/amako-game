@@ -30,3 +30,8 @@ body[data-app=social] button.primary{background:#2b2a27;color:#e1ad2f}
 body[data-app=social] .like[aria-pressed=true]{background:#f3d58a;color:#292925}
 body[data-app=social] .comment-composer textarea{background:#fffefb}
 @media(max-width:760px){body[data-app=social] .brand{font-size:12px;flex-direction:column;padding:8px 2px;gap:3px}body[data-app=social] .brand .product-logo{width:30px;height:30px}}
+
+/* v760 sender identity: illustration candidates, distinct from the app logo. */
+.mail-avatar{display:block;flex-shrink:0;border-radius:50%;object-fit:contain;width:48px;height:48px}
+.letter-pane .top .mail-avatar{width:32px;height:32px;margin-left:auto}
+@media(max-width:600px){.mail-row .mail-avatar{width:40px;height:40px}}

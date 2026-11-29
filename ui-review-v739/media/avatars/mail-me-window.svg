@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96">
+<!-- Proposed v757 候選：「來自遠方」我方＝夜裡亮著燈的窗。不是人臉；不畫雨、不畫傘。 -->
+<defs>
+<clipPath id="c"><circle cx="24" cy="24" r="18.3"/></clipPath>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4f7e"/><stop offset="1" stop-color="#18304f"/></linearGradient>
+<linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf1dc"/><stop offset="1" stop-color="#efd3a2"/></linearGradient>
+<radialGradient id="spill" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#efd3a2" stop-opacity=".32"/><stop offset="1" stop-color="#efd3a2" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="24" cy="24" r="23.3" fill="#23406b" stroke="#e9f0f4" stroke-width="1.2"/>
+<circle cx="24" cy="24" r="20.85" fill="none" stroke="#e9f0f4" stroke-opacity=".35" stroke-width="1"/>
+<g clip-path="url(#c)">
+<rect width="48" height="48" fill="url(#night)"/>
+<circle cx="24" cy="22.5" r="13" fill="url(#spill)" opacity=".6"/>
+<rect x="15.4" y="13.2" width="17.2" height="17.2" rx="1.4" fill="url(#lamp)"/>
+<path d="M16.3 14.1c2.3 0 3.2 5.2 2.8 15.4h-2.8z" fill="#d9b98a" fill-opacity=".75"/>
+<path d="M24 13.2v17.2M15.4 21.8h17.2" stroke="#23406b" stroke-width="1.5"/>
+<rect x="15.4" y="13.2" width="17.2" height="17.2" rx="1.4" fill="none" stroke="#e9f0f4" stroke-width="1.5"/>
+<path d="M13 33.6h22" stroke="#c9d6e2" stroke-width="1.8" stroke-linecap="round"/>
+</g>
+<circle cx="24" cy="24" r="18.3" fill="none" stroke="#e9f0f4" stroke-opacity=".35" stroke-width=".8"/>
+</svg>
