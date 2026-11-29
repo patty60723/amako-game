@@ -17,8 +17,8 @@
   ];
   const communityComments=[
     {id:'dev-diary-miho',author_id:'member_matsuura_miho',time_label:'社團成員',text:'通訊錄這個詞好久沒看到了。以前家裡電話旁邊總放一本。'},
-    {id:'dev-diary-ryo',author_id:'member_ogura_ryo',time_label:'社團成員',text:'下班再來看看，先留個記號。'},
-    {id:'dev-diary-mariko',author_id:'member_uno_mariko',time_label:'社團成員',text:'「來自遠方」這個名字很好聽。突然想起以前等信的感覺。'}
+    {id:'dev-diary-ryo',author_id:'member_ogura_ryo',time_label:'社團成員',text:'下班再來看看，先留個記號 📌'},
+    {id:'dev-diary-mariko',author_id:'member_uno_mariko',time_label:'社團成員',text:'「來自遠方」這個名字很好聽。突然想起以前等信的感覺 (´▽｀)'}
   ];
   window.AmakoFeedback={post,person,authorComments,communityComments,configured:!!endpoint,list:before=>request('GET',null,before),publish:body=>request('POST',body)};
 })();
