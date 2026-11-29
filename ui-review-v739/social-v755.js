@@ -9,3 +9,10 @@ window.AmakoConnectSocial.discovery=[
 ];
 window.AmakoConnectSocial.posts[0].image={src:'media/posts/bakery-roll-v773.png',alt:'麵包店櫃檯上，紙袋托著剛出爐的奶油麵包。'};
 window.AmakoConnectSocial.posts[1].image={src:'media/posts/schoolyard-v773.png',alt:'樹蔭下的單槓與空曠操場，遠處是校舍。'};
+
+// Proposed in-world daily-life feed; no new story clues or factual real-world news.
+window.AmakoConnectSocial.communityPosts=[
+ {id:'tokyo_riverside_walk',group_id:'tokyo',author_id:'member_otsuka_keisuke',time_label:'2小時前',text:'今天沿著河邊走了一段，才發現平常搭車經過的地方，慢慢走是另一個樣子。',like_count:8,comments:[{id:'tokyo-walk-c1',author_id:'member_hori_masaki',time_label:'1小時前',text:'走到一半找張長椅坐一下，也很舒服。'},{id:'tokyo-walk-c2',author_id:'member_uno_mariko',time_label:'1小時前',text:'我通常最後會走進咖啡店 (´▽｀)'}]},
+ {id:'tokyo_breakfast_bread',group_id:'tokyo',author_id:'member_nonomura_chinatsu',time_label:'昨天',text:'本來是想買明天的早餐，回家路上就忍不住吃掉一個了。剛出爐真的太犯規 🥐',like_count:16,image:{src:'media/posts/bakery-roll-v773.png',alt:'紙袋上的奶油麵包，後方是麵包店的櫃檯。'},comments:[{id:'tokyo-bread-c1',author_id:'member_ogura_ryo',time_label:'昨天',text:'所以明天又有理由去買了。'},{id:'tokyo-bread-c2',author_id:'member_matsuura_miho',time_label:'昨天',text:'熱的那個不算早餐，算路上的點心。'}]},
+ {id:'tokyo_umbrella_mixup',group_id:'tokyo',author_id:'member_ogura_ryo',time_label:'2天前',text:'便利商店門口有三把一模一樣的黑傘，站了好一會兒才認出自己的。下次真的要做個記號。',like_count:6,comments:[{id:'tokyo-umbrella-c1',author_id:'member_matsuura_miho',time_label:'2天前',text:'我在傘柄繫了一小段繩子，找起來方便很多。'},{id:'tokyo-umbrella-c2',author_id:'member_otsuka_keisuke',time_label:'2天前',text:'我的傘柄刮了一道，倒是一直認得。'}]}
+];
