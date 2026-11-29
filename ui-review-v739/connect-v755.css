@@ -61,3 +61,5 @@ body[data-app=social] .mail-row .face{width:48px;height:48px}
 .chips[hidden]{display:none}.group-card{display:block;width:100%;padding:18px;text-align:left;background:#fffefb;border:1px solid #d8d5cb;margin:0 0 14px}.group-card strong{font-weight:600}.group-card p{font-size:.8em;line-height:1.6;margin:8px 0}.section-title:not(:first-child){margin-top:24px}
 
 .message-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#bc4d43;margin-left:8px;vertical-align:middle}.message-dot[hidden]{display:none}
+
+body[data-app=social] .mail-row[data-unread=true] strong{font-weight:700}body[data-app=social] .mail-row[data-unread=false] strong{font-weight:400}body[data-app=social] .mail-row .dot{background:#bc4d43}.feed-tail{display:flex;justify-content:center;align-items:center;gap:10px;min-height:88px;padding:24px 12px;font-size:.75em;color:var(--muted)}.feed-tail::before{content:'';width:18px;height:18px;border:2px solid #a4a49a66;border-top-color:currentColor;border-radius:50%;animation:feed-spin 1.1s linear infinite}@keyframes feed-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.feed-tail::before{animation:none}}
