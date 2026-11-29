@@ -20,5 +20,9 @@
     {id:'dev-diary-ryo',author_id:'member_ogura_ryo',time_label:'社團成員',text:'下班再來看看，先留個記號 📌'},
     {id:'dev-diary-mariko',author_id:'member_uno_mariko',time_label:'社團成員',text:'「來自遠方」這個名字很好聽。突然想起以前等信的感覺 (´▽｀)'}
   ];
-  window.AmakoFeedback={post,person,authorComments,communityComments,configured:!!endpoint,list:before=>request('GET',null,before),publish:body=>request('POST',body)};
+  const hintThread=[
+    {id:'special-number-question',author_id:'member_ogura_ryo',reply_to:'dev-diary-pinned-0',time_label:'社團成員',text:'什麼特殊電話啊？難道是報警電話嗎wwww'},
+    {id:'special-number-answer',author_id:post.author_id,reply_to:'special-number-question',time_label:'作者',text:'嗯哼~還有像是天氣預報跟報時台之類的 😉'}
+  ];
+  window.AmakoFeedback={post,person,authorComments,communityComments,hintThread,configured:!!endpoint,list:before=>request('GET',null,before),publish:body=>request('POST',body)};
 })();
