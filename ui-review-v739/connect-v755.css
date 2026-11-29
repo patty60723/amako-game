@@ -1,0 +1,55 @@
+/* v755 Connect realism (Proposed content). Scheme 1 charcoal/mustard; no decorative pin. Avatars are vector candidates. */
+/* Japanese-only forms absent from Noto Sans TC (existing letter text), from OFL Noto Sans JP; declared later so it wins for this range. */
+@font-face{font-family:AmakoProduct;src:url('media/font-jp.ttf') format('truetype');font-display:swap;unicode-range:U+62DD,U+697D,U+6C17,U+8AAD}
+.review-bar .tag{border:1px solid #6d7d86;border-radius:3px;padding:0 6px;opacity:1}
+.face{border-radius:50%;flex-shrink:0;display:block;object-fit:cover;background:#d8d4c8}
+.face36{width:36px;height:36px}.face40{width:40px;height:40px}.face48{width:48px;height:48px}.face96{width:96px;height:96px;box-shadow:0 0 0 4px #fffefb,0 0 0 5px #d8d5cb}
+body[data-app=social] .top .face{box-shadow:0 0 0 2px #fffefb33}
+body[data-app=social] .posted{width:100%}
+body[data-app=social] .group-about{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;background:#fffefb;border:1px solid #d8d5cb;border-radius:4px;padding:10px 16px;margin-bottom:16px}
+body[data-app=social] .group-about p{margin:0;font-size:.74em;line-height:1.6;color:var(--muted);flex:1 1 14em}
+body[data-app=social] .post{padding:0;overflow:hidden}
+body[data-app=social] .author{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;padding:12px 16px 4px;border-radius:0;text-align:left}
+body[data-app=social] .who{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+body[data-app=social] .who strong{font-weight:600;font-size:.86em}
+body[data-app=social] .who .eyebrow{margin:2px 0 0}
+body[data-app=social] .post-open{display:block;width:100%;padding:6px 16px 12px;border-radius:0;text-align:left;font-size:.9em;line-height:1.7}
+body[data-app=social] .post-open:hover{text-decoration:none}
+body[data-app=social] .post-open:hover .post-text{text-decoration:underline;text-underline-offset:5px}
+body[data-app=social] .post-text{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+body[data-app=social] .detail .post-text{font-size:.95em;line-height:1.75;margin:6px 16px 14px}
+.summary{display:flex;gap:16px;margin-top:10px;padding-top:8px;border-top:1px solid #eeebe2;font-size:.68em;color:var(--muted)}
+.summary .mine{color:#7a5a0e;font-weight:600}
+body[data-app=social] .post-interaction{background:#fffefb;border:1px solid #d8d5cb;border-top:0;border-radius:0 0 4px 4px;margin-top:-17px;padding:4px 16px 18px}
+body[data-app=social] .reaction-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #eeebe2;font-size:.78em}
+body[data-app=social] .reaction-actions button{display:inline-flex;align-items:center;gap:8px;min-width:48px;background:#f5f3ec;border:1px solid #d8d5cb;padding:8px 16px}
+body[data-app=social] .reaction-actions svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+body[data-app=social] .like[aria-pressed=true]{border-color:#d9b85f;font-weight:600}
+body[data-app=social] .like[aria-pressed=true] svg{fill:#8a6510;stroke:#8a6510}
+body[data-app=social] .reaction-count{font-size:1em;font-variant-numeric:tabular-nums;color:var(--muted)}
+body[data-app=social] .write{margin-left:auto}
+.comment-heading{font-size:.72em;font-weight:500;color:var(--muted);margin:12px 0 2px}
+body[data-app=social] .comment{display:flex;gap:10px;border:0;border-bottom:1px solid #f0ede5;padding:10px 0;margin:0;font-size:.8em}
+body[data-app=social] .comment.reply{margin-left:46px}
+body[data-app=social] .comment[data-self=true] .comment-body{border-left:3px solid #e1ad2f;padding-left:9px}
+.comment-body{flex:1;min-width:0}
+.comment-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;line-height:1.3}
+.comment-meta strong{font-weight:600}.comment-meta .eyebrow{margin:0}
+.reply-to{display:block;font-size:.82em;color:var(--muted);margin-top:2px}
+body[data-app=social] .comment p{margin:3px 0 0;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+body[data-app=social] .comment-list .empty{padding:14px 0;text-align:left}
+body[data-app=social] .comment-composer{align-items:flex-end;gap:10px}
+body[data-app=social] .comment-composer .face{margin-bottom:6px}
+body[data-app=social] .comment-composer textarea{min-height:56px}
+body[data-app=social] .profile{background:#fffefb;border:1px solid #d8d5cb;border-radius:4px;padding:24px 16px;margin:0 auto 18px;text-align:center;max-width:760px}
+body[data-app=social] .profile .face{margin:0 auto}
+body[data-app=social] .profile h2{margin:16px 0 2px;font-weight:600}
+body[data-app=social] .profile .bio{margin:10px auto 0;max-width:26em}
+body[data-app=social] .profile .bio.blank{color:var(--muted)}
+body[data-app=social] .profile .message{margin-top:16px;padding:10px 24px}
+.section-title{font-size:.72em;font-weight:500;color:var(--muted);margin:4px 2px 10px}
+body[data-app=social] .mail-row .face{width:48px;height:48px}
+.msg-row{display:flex;gap:8px;align-items:flex-start;align-self:flex-start;max-width:88%}
+.msg-row .bubble{max-width:none;align-self:auto}
+@media(max-width:600px){.face48{width:44px;height:44px}body[data-app=social] .comment.reply{margin-left:28px}body[data-app=social] .author{padding:10px 12px 2px}body[data-app=social] .post-open{padding:6px 12px 10px}body[data-app=social] .post-interaction{padding:4px 12px 16px}.face96{width:80px;height:80px}}
+@media(max-height:420px){.face96{width:64px;height:64px}body[data-app=social] .profile{padding:14px 12px}}
