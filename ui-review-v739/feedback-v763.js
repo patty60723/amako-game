@@ -10,8 +10,10 @@
     const result=await response.json();if(!response.ok)throw new Error(result.message||'留言暫時無法載入，請稍後再試。');return result;
   }
   const authorComments=[
-    '開發小記：發布前整理通訊錄，才發現不小心把日本的特殊號碼也放進去了。',
-    '幸好最後檢查時有找到，已經從通訊錄裡刪掉了。這下應該沒問題了吧……'
+    '開發小記｜發布前整理通訊錄，才發現不小心把日本的特殊號碼也放進去了。幸好最後檢查時有找到，已經從通訊錄裡刪掉了。這下應該沒問題了吧……',
+    '開發小記｜筆友 App 的名字，最後定為「來自遠方」。喜歡這四個字，好像還沒拆開信，就已經有一段路途在裡面。',
+    '開發小記｜替 Connect 留下了深色和一點暖黃，讓它跟「來自遠方」有不同的樣子。同一張書桌前，也可以通往不一樣的地方。',
+    '開發小記｜寫回信時，文字會慢慢出現。希望那一小段等待，像是在想：接下來，該怎麼把話說下去。'
   ];
   window.AmakoFeedback={post,person,authorComments,configured:!!endpoint,list:before=>request('GET',null,before),publish:body=>request('POST',body)};
 })();
