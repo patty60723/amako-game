@@ -16,4 +16,5 @@ body[data-app=mail] .top{padding:5px 12px;gap:6px;min-height:52px}
 body[data-app=mail] .letter-body{padding:16px 20px}
 body[data-app=mail] .bottom{padding:5px 12px;min-height:56px}
 @media(min-height:650px){body[data-app=mail] main{padding-right:5vw}body[data-app=mail] .letter-body{line-height:1.75}}
+@media(min-width:500px){body[data-app=mail].immersive #review-tools{left:12px;right:auto}}
 @media(max-width:600px){body[data-app=mail] .shell,body[data-app=mail] .letter-layout{min-width:min(350px,100%);border-radius:12px}body[data-app=mail] .top h1{font-size:18px}body[data-app=mail].large .top h1{font-size:21px}}
