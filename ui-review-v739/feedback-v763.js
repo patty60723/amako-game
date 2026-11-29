@@ -10,9 +10,8 @@
     const result=await response.json();if(!response.ok)throw new Error(result.message||'留言暫時無法載入，請稍後再試。');return result;
   }
   const authorComments=[
-    '電話除了找同學，也藏了一些小東西。',
-    '117 可以聽時間；177 是遊戲裡的小彩蛋，會帶來現實的東京天氣預報。',
-    '在遊戲裡輸入號碼就能試試，不會真的撥出電話。'
+    '開發小記：發布前整理通訊錄，才發現不小心把日本的特殊號碼也放進去了。',
+    '幸好最後檢查時有找到，已經從通訊錄裡刪掉了。這下應該沒問題了吧……'
   ];
   window.AmakoFeedback={post,person,authorComments,configured:!!endpoint,list:before=>request('GET',null,before),publish:body=>request('POST',body)};
 })();
