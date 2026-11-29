@@ -15,5 +15,10 @@
     '開發小記｜替 Connect 留下了深色和一點暖黃，讓它跟「來自遠方」有不同的樣子。同一張書桌前，也可以通往不一樣的地方。',
     '開發小記｜寫回信時，文字會慢慢出現。希望那一小段等待，像是在想：接下來，該怎麼把話說下去。'
   ];
-  window.AmakoFeedback={post,person,authorComments,configured:!!endpoint,list:before=>request('GET',null,before),publish:body=>request('POST',body)};
+  const communityComments=[
+    {id:'dev-diary-miho',author_id:'member_matsuura_miho',time_label:'社團成員',text:'通訊錄這個詞好久沒看到了。以前家裡電話旁邊總放一本。'},
+    {id:'dev-diary-ryo',author_id:'member_ogura_ryo',time_label:'社團成員',text:'下班再來看看，先留個記號。'},
+    {id:'dev-diary-mariko',author_id:'member_uno_mariko',time_label:'社團成員',text:'「來自遠方」這個名字很好聽。突然想起以前等信的感覺。'}
+  ];
+  window.AmakoFeedback={post,person,authorComments,communityComments,configured:!!endpoint,list:before=>request('GET',null,before),publish:body=>request('POST',body)};
 })();
