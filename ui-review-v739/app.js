@@ -25,12 +25,12 @@
     const work=shell('來自遠方'),title={inbox:'來信',drafts:'草稿',sent:'已寄出'}[route]||'來信';
     work.append(header(title,'來自遠方'));const list=el('div',undefined,'scroll list');work.append(list);
     if(route==='inbox'){
-      for(const item of data.incoming_letters){const row=letterRow('台灣的筆友',item.paragraphs.find(p=>p!=='你好。')||item.paragraphs[0],'',()=>{selectedIncoming=item.id;previous='inbox';go('incoming');},!receivedRead.has(item.id));row.dataset.letterId=item.id;list.append(row);}
+      for(const item of [...data.incoming_letters].reverse()){const row=letterRow('台灣的筆友',item.paragraphs.find(p=>p!=='你好。')||item.paragraphs[0],'',()=>{selectedIncoming=item.id;previous='inbox';go('incoming');},!receivedRead.has(item.id));row.dataset.letterId=item.id;list.append(row);}
     }else if(route==='drafts'&&!sent){
       list.append(letterRow('我的回信',data.reply[0],'草稿',()=>{previous='drafts';if(!read){selectedIncoming=data.incoming_letters.at(-1).id;go('incoming');announce('來信還沒有讀完。');}else go('draft');}));
     }else if(route==='sent'){
       const first=letterRow('我的回信',data.sent[2],'',()=>{previous='sent';go('first-sent');});first.dataset.letterId='sent-ch01';list.append(first);
-      if(sent){const latest=letterRow('我的回信',data.reply[1],'',()=>{previous='sent';go('archive');});latest.dataset.letterId='sent-ch02';list.append(latest);}
+      if(sent){const latest=letterRow('我的回信',data.reply[1],'',()=>{previous='sent';go('archive');});latest.dataset.letterId='sent-ch02';list.prepend(latest);}
     }else list.append(el('p','沒有草稿。','empty'));
   }
   function letter(){const isDraft=route==='draft',incoming=route==='incoming',paragraphs=incoming?data.incoming_letters.find(x=>x.id===selectedIncoming).paragraphs:route==='first-sent'?data.sent:data.reply,layout=el('section',undefined,'letter-layout'),scene=el('div',undefined,'scene');scene.setAttribute('role','img');scene.setAttribute('aria-label','東京的書桌前，雨天');const pane=el('section',undefined,'letter-pane');layout.append(scene,pane);root.append(layout);const top=header(incoming?'台灣的筆友':'我的回信',incoming?'台灣 → 東京':isDraft?'草稿':'已寄出',()=>back());pane.append(top);const reading=el('article',undefined,'scroll letter-body');reading.id='reading';reading.tabIndex=0;reading.setAttribute('aria-label',incoming?'來信全文':isDraft?'正在寫回信':'已寄出信件');const chars=[];for(const text of paragraphs){const p=el('p');if(isDraft){for(const ch of Array.from(text)){const span=el('span',ch);if(chars.length>=typed)span.className='hidden-character';chars.push(span);p.append(span);}}else p.textContent=text;reading.append(p);}pane.append(reading);const bottom=el('footer',undefined,'bottom');pane.append(bottom);let full=typed>=chars.length;
