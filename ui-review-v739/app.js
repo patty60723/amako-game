@@ -17,13 +17,14 @@
   const anchors={},history=[];
   function back(){const target=history.pop()||(app==='mail'?'inbox':'feed');go(target,false);}
   function go(next,push=true){const s=$('reading');if(s)anchors[route==='incoming'?'incoming:'+selectedIncoming:route]=s.scrollTop;const c=$('chat-scroll');if(c)chatScroll=c.scrollTop;if(push&&next!==route)history.push(route);cancelTimers();$('notice').textContent='';route=next;mailScroll=anchors[next==='incoming'?'incoming:'+selectedIncoming:next]||0;confirming=false;render();}
+  function productLogo(kind){const img=el('img',undefined,'product-logo');img.src='media/brand-s1-'+kind+'.svg';img.alt='';img.setAttribute('aria-hidden','true');return img;}
   function avatar(text){return el('span',text,'avatar');}
   function header(title,subtitle,back){const top=el('header',undefined,'top');if(back)top.append(icon('back','返回',back));const c=el('div');c.append(el('h1',title));if(subtitle)c.append(el('p',subtitle,'eyebrow'));top.append(c);return top;}
-  function shell(title){const shell=el('section',undefined,'shell'),rail=el('nav',undefined,'rail');rail.setAttribute('aria-label',title+'導覽');rail.append(el('div',title,'brand'));const entries=app==='mail'?[['inbox','來信'],['drafts','草稿'],['sent','寄出']]:[['feed','社團'],['search','搜尋'],['messages','訊息']];for(const [id,label]of entries){const b=button(label,()=>{folder=id;go(id);},route===id?'active':'');b.setAttribute('aria-current',route===id?'page':'false');rail.append(b);}const work=el('section',undefined,'workspace');shell.append(rail,work);root.append(shell);return work;}
+  function shell(title){const shell=el('section',undefined,'shell'),rail=el('nav',undefined,'rail');rail.setAttribute('aria-label',title+'導覽');const brand=el('div',undefined,'brand');brand.append(productLogo(app==='mail'?'mail':'connect'),el('span',title));rail.append(brand);const entries=app==='mail'?[['inbox','來信'],['drafts','草稿'],['sent','寄出']]:[['feed','社團'],['search','搜尋'],['messages','訊息']];for(const [id,label]of entries){const b=button(label,()=>{folder=id;go(id);},route===id?'active':'');b.setAttribute('aria-current',route===id?'page':'false');rail.append(b);}const work=el('section',undefined,'workspace');shell.append(rail,work);root.append(shell);return work;}
   function letterRow(title,preview,detail,action,unread=false){const b=button('',action,'mail-row'),copy=el('span',undefined,'row-copy'),name=el('strong',title);if(unread){const dot=el('i',undefined,'dot');dot.setAttribute('aria-label','未讀');name.append(dot);}copy.append(name,el('p',preview,'preview'));b.append(avatar('信'),copy,el('span',detail,'meta'));return b;}
   function mailList(){
     const work=shell('來自遠方'),title={inbox:'來信',drafts:'草稿',sent:'已寄出'}[route]||'來信';
-    work.append(header(title,'來自遠方'));const list=el('div',undefined,'scroll list');work.append(list);
+    const top=header(title,'來自遠方');top.prepend(productLogo('mail'));work.append(top);const list=el('div',undefined,'scroll list');work.append(list);
     if(route==='inbox'){
       for(const item of [...data.incoming_letters].reverse()){const row=letterRow('台灣的筆友',item.paragraphs.find(p=>p!=='你好。')||item.paragraphs[0],'',()=>{selectedIncoming=item.id;previous='inbox';go('incoming');},!receivedRead.has(item.id));row.dataset.letterId=item.id;list.append(row);}
     }else if(route==='drafts'&&!sent){
