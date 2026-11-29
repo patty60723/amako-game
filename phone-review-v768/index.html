@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>撥號樣張看板</title>
+<meta name="description" content="通訊錄＋撥號盤操作設計看板 v768：35筆候選名冊、敘事引導、紙本筆記、緊急與報時規則，加上撥177看東京最新天氣預報的彩蛋。">
+<link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<main class="board">
+  <header class="hero">
+    <p class="eyebrow">雨子｜操作設計樣張 v768（35筆名冊＋敘事引導＋177天氣彩蛋，沿用v761撥號規則）</p>
+    <h1>通訊錄＋撥號盤</h1>
+    <ul class="chips" aria-label="狀態">
+      <li class="chip">操作樣張</li>
+      <li class="chip">35筆名冊・候選</li>
+      <li class="chip">新台詞・Proposed</li>
+      <li class="chip">引導方式・Proposed</li>
+      <li class="chip">劇情門檻未接</li>
+      <li class="chip ok">177天氣預報・彩蛋・Approved</li>
+      <li class="chip ok">110／119各接通一次、同號再撥攔下・Approved</li>
+      <li class="chip">未接遊戲・不是存檔</li>
+    </ul>
+    <p class="lead">紙本名冊共5頁、每頁7人，一共35筆；翻到哪一頁都能對照號碼，自己在手機上按、撥出、掛斷。翻頁、填號、掛斷都不會清掉輸入中的號碼。這頁的畫面全部由同一套程式在固定時鐘下實際跑出，不是另外畫的示意。</p>
+    <p class="lead">名字、讀音、半模糊地址與號碼來自Lead整理的名冊候選（全部Proposed）；號碼只查本頁內的靜態表，不會撥出任何真實電話、不存任何東西；唯一會連網的是撥177時取一次天氣預報（見下方彩蛋）。</p>
+    <p><a class="open" href="specimen.html">開啟可操作樣張</a></p>
+    <div class="howto">
+      <h2>這輪請看四件事</h2>
+      <ol>
+        <li>第一次翻開名單時，「我」說兩句：大多數名字想不起臉，只有幾個讓視線停了一下。那一下，其他名字會淡下去。看完會不會自然想先打那幾個人？</li>
+        <li>點到其中一個名字時，「我」只說「這個名字，還記得。」號碼填進撥號盤，但不會自己撥出。這樣的提示夠不夠、會不會太像在指路？</li>
+        <li>那幾個人都打過以後，「我」說「記得的那幾個名字，都打過了。」會不會讓人覺得剩下的人不必一一打完？</li>
+        <li>（新・彩蛋）在可操作樣張撥177：會出現東京地方最新發布的天氣預報（日文原文）。顯示的資訊夠不夠清楚、像不像遊戲裡的小驚喜？</li>
+      </ol>
+      <p class="fine">其他名字照樣可以隨意撥。這頁的劇情門檻還沒接：打完那幾通之後不會進下一段，也沒有「完成」畫面。重新整理會全部重置（引導也會重新出現一次）。電腦鍵盤：0–9、Backspace、Enter撥出／繼續、Esc掛斷／關閉、PageUp／PageDown翻頁。</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>引導：還記得的幾個名字（v766，Proposed）</h2>
+    <p class="sec-lead">不用任務字、箭頭、圈選或計數。引導只來自「我」當下的注意力與一兩句反應；名單本身沒有被畫上任何東西。</p>
+    <div class="frames">
+      <figure class="frame" data-preset="open1" data-w="390" data-h="844"><figcaption><b>A 第一次翻開</b>「大多數的名字，想不起臉。」放在標題列上，不蓋住名字與號碼；撥號盤此時暫停。</figcaption></figure>
+      <figure class="frame" data-preset="open2" data-w="390" data-h="844"><figcaption><b>B 視線停了一下</b>「只有幾個名字，讓視線停了一下。」其他名字暫時淡下去（手機上多半只看得到最上面幾列）；關掉後立刻恢復。</figcaption></figure>
+      <figure class="frame wide" data-preset="open2" data-w="1280" data-h="800"><figcaption><b>B 寬畫面</b>同一刻在寬畫面上：整頁七列中只有四列清楚。</figcaption></figure>
+      <figure class="frame" data-preset="recognize" data-w="390" data-h="844"><figcaption><b>C 點到還記得的名字</b>號碼填入、尚未撥出；「我」一句「這個名字，還記得。」每個名字只出現一次。</figcaption></figure>
+      <figure class="frame" data-preset="after" data-w="390" data-h="844"><figcaption><b>D 之後的名單</b>引導讀完、打過一通以後：名單每列外觀相同，只有實際撥過的那一列有筆記。</figcaption></figure>
+      <figure class="frame" data-preset="closure" data-w="390" data-h="844"><figcaption><b>E 那幾個都打過了</b>四位都有結果後，「我」一句「記得的那幾個名字，都打過了。」沒有完成音效、沒有計數；劇情門檻尚未接上。</figcaption></figure>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>時機</th><th>畫面</th><th>不會發生</th></tr></thead>
+      <tbody>
+        <tr><td>第一次翻開名單（每輪一次）</td><td>兩句內心；第二句時其他列淡下去</td><td>不自動翻頁、不捲動、不填號；收起再翻開不重播</td></tr>
+        <tr><td>第一次點到還記得的名字</td><td>填入號碼＋「這個名字，還記得。」</td><td>不撥出；已打過的人、手動輸入號碼不跳這句</td></tr>
+        <tr><td>還記得的人都有結果之後</td><td>一句內心，可直接關掉</td><td>不出現「完成」、不跳下一段、不算進其他人</td></tr>
+        <tr><td>其他31位</td><td>和上一版相同；記憶模糊的8位撥完仍有「想不起」一句</td><td>沒有任何特別標記；「想不起」的人不只一位</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">備選（未採用）：在那幾個名字旁留一點舊鉛筆痕。紙上會一直留著，比較容易找，但像事先畫好的答案，也會暗示主角過去做過記號，所以這次不用。</p>
+  </section>
+
+  <section>
+    <h2>介面狀態（同一引擎實際狀態）</h2>
+    <p class="sec-lead">紙本永遠留在畫面上：直向在上、橫向在左；翻頁列固定，只有名單本身會捲動。字幕卡沿用遊戲閱讀卡：對話與錄音為深色，敘述（無人接聽）為淺色，「我」的內心一句不標名字。</p>
+    <div class="frames">
+      <figure class="frame" data-preset="typing" data-w="390" data-h="844"><figcaption><b>1 紙本與撥號（第1頁）</b>逐鍵輸入；名字、讀音、號碼、印得模糊的地址。</figcaption></figure>
+      <figure class="frame" data-preset="page3" data-w="390" data-h="844"><figcaption><b>2 翻到第3頁填號</b>點號碼只填入、不撥出；翻頁不清掉輸入。</figcaption></figure>
+      <figure class="frame" data-preset="dialing" data-w="390" data-h="844"><figcaption><b>3 撥號中</b>鈴聲計數；數字鍵停用，翻頁與捲動仍可用，只能掛斷。</figcaption></figure>
+      <figure class="frame" data-preset="dialogue" data-w="390" data-h="844"><figcaption><b>4 接通但對方不記得</b>對方一句、我一句；背景同學每通最多兩句。</figcaption></figure>
+      <figure class="frame" data-preset="faint" data-w="390" data-h="844"><figcaption><b>5 記憶模糊的輕反應</b>掛斷後「我」一句，可直接關掉。名冊中不只一位會這樣，畫面上沒有特別標記。</figcaption></figure>
+      <figure class="frame" data-preset="notes" data-w="390" data-h="844"><figcaption><b>6 紙本筆記結果</b>空號、停用劃掉號碼留下名字；已通話另記；未接只暫記；響鈴中掛斷的池田什麼都不寫。</figcaption></figure>
+      <figure class="frame" data-preset="hungup" data-w="390" data-h="844"><figcaption><b>7 掛斷返回</b>回到輸入、號碼保留，可退格修正再撥；沒有結果就不寫筆記。</figcaption></figure>
+      <figure class="frame" data-preset="emergency" data-w="390" data-h="844"><figcaption><b>8 緊急號碼首次接通</b>110與119各自記錄：各在第一次真正接通時記下「已提醒」，彼此不共用，所以兩個號碼都會各接通一次（各自台詞）。</figcaption></figure>
+      <figure class="frame" data-preset="intercept" data-w="390" data-h="844"><figcaption><b>9 同一號碼再撥：攔下</b>110接通過後再撥110，撥出前停下：沒有撥號、鈴聲或接線員，只有「我」的內心一句（Approved）。</figcaption></figure>
+      <figure class="frame wide" data-preset="time117" data-w="740" data-h="360"><figcaption><b>117 報時（短橫屏）</b>日本時間；訊號那一刻重新讀時鐘，字幕與狀態列一致；自動播報沒有›，隨時可掛斷。</figcaption></figure>
+      <figure class="frame wide" data-preset="unknown" data-w="568" data-h="320" data-text="large"><figcaption><b>錯號（568×320＋大字）</b>不在名冊上的號碼只播短錄音，不劃掉任何人。</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>彩蛋：撥177看東京天氣預報（v768）</h2>
+    <p class="sec-lead">撥177會取得氣象廳最新發布的「東京地方」預報，原文日文照原樣顯示，四周只加一行地點、預報日期與日本時間發布時刻，以及資料來源連結。這是遊戲裡的彩蛋，不是真的電話服務；顯示的是「最新發布的預報」，不是即時觀測。</p>
+    <div class="frames">
+      <figure class="frame" data-preset="w177loading" data-w="390" data-h="844"><figcaption><b>W1 撥出後・取得中</b>撥出那一刻才去取資料；等待時只有掛斷，隨時可掛。</figcaption></figure>
+      <figure class="frame" data-preset="w177" data-w="390" data-h="844"><figcaption><b>W2 取得成功（範例畫面）</b>版面示意：本看板不連網，框內是標著「範例」的假文字。實際撥打時這裡是氣象廳原文。</figcaption></figure>
+      <figure class="frame" data-preset="w177stale" data-w="390" data-h="844"><figcaption><b>W3 資料偏舊（範例畫面）</b>取得時間超過15分鐘，或預報日期不是今天，會直接寫出來，不假裝是最新。</figcaption></figure>
+      <figure class="frame" data-preset="w177down" data-w="390" data-h="844"><figcaption><b>W4 取不到</b>逾時、回應格式不對或伺服器錯誤：一句「現在無法取得天氣預報。」按›結束通話，故事照常往下。</figcaption></figure>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>情境</th><th>文字</th><th>狀態</th></tr></thead>
+      <tbody>
+        <tr><td>撥通、取得中</td><td>這裡是天氣預報。正在取得東京地方最新發布的預報……</td><td><span class="st">新・Proposed</span></td></tr>
+        <tr><td>取不到</td><td>現在無法取得天氣預報。／過一會兒再撥試試。</td><td><span class="st">新・Proposed</span></td></tr>
+        <tr><td>資料偏舊</td><td>資料是日本時間…取得的，可能不是最新。／這是…的預報，不是今天的。</td><td><span class="st">新・Proposed</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">不需要帳號、不問位置、不唸語音，也不會把舊資料或預錄內容當作現在的天氣。打177不算任何同學的進度，也不是劇情門檻。</p>
+  </section>
+
+  <section>
+    <h2>流程</h2>
+    <ol class="flow" aria-label="撥號流程">
+      <li><b>翻頁對照</b><span>5頁×7人；翻頁與捲動不影響輸入</span></li>
+      <li><b>輸入</b><span>0–9／退格／清除／點號碼填入；最多13位，空白不能撥</span></li>
+      <li><b>撥出</b><span>查靜態表。緊急號碼已提醒過 → 直接「我」的一句</span></li>
+      <li><b>鈴聲・結果</b><span>錄音／接通／無人接聽；隨時可掛斷</span></li>
+      <li><b>掛斷</b><span>回到輸入，保留號碼；離開頁面視同掛斷</span></li>
+      <li><b>紙本筆記</b><span>只有結果真的出現後才寫上，只寫在那一位旁邊</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>結果與筆記</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>結果（名冊候選）</th><th>撥號後</th><th>紙本</th><th>再撥</th></tr></thead>
+      <tbody>
+        <tr><td>無人接（9位）</td><td>響4聲 →「（呼叫音持續，沒有人接聽。）」</td><td>聽完後：「未接」，不劃線</td><td>可以再試</td></tr>
+        <tr><td>空號（8位＋川原）</td><td>直接錄音「您撥的號碼無法接通，請確認號碼後再撥。」</td><td>劃掉號碼、留下名字：「空號」</td><td>同一段錄音</td></tr>
+        <tr><td>停用（6位＋森田）</td><td>直接錄音「這個號碼目前已停止使用。」</td><td>劃掉號碼、留下名字：「停用」</td><td>同一段錄音</td></tr>
+        <tr><td>換人使用（4位）</td><td>響2聲 → 對方一句、我一句</td><td>對方那句出現後：「換人使用」</td><td>「剛才已經打過這個號碼了。」</td></tr>
+        <tr><td>接通但不記得（4位）</td><td>響2聲 → 對方一句、我一句</td><td>對方那句出現後：「已問・不記得」</td><td>同上</td></tr>
+        <tr><td>新井、石田</td><td>響2聲 → 依原稿結果的兩句簡短候選</td><td>「已通話・沒想起來」（原稿標籤）</td><td>同上</td></tr>
+        <tr><td>響鈴中掛斷／離開頁面</td><td>結束</td><td>什麼都不寫</td><td>—</td></tr>
+        <tr><td>110／119、117、其他號碼</td><td>與v761相同</td><td>不寫、不劃任何人</td><td>緊急：同一號碼第二次起攔下</td></tr>
+        <tr><td>177（彩蛋）</td><td>取得東京地方最新發布的天氣預報</td><td>不寫、不劃任何人</td><td>每次撥都重新取得</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">原有四位（川原直人、森田由衣、新井、石田）保留原名稱與id，結果與原稿一致；但原稿的完整通話與敘述尚未接入本樣張，這裡只是能撥通、能留下對應筆記的簡短候選，不取代原劇本。畫面上四位與其他同學完全同樣呈現，不標示誰是主線。</p>
+  </section>
+
+  <section>
+    <h2>新台詞與狀態</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>情境</th><th>文字</th><th>狀態</th></tr></thead>
+      <tbody>
+        <tr><td>緊急號碼第二次起</td><td>沒緊急的事情還是別打比較好吧。</td><td><span class="st ok">Approved</span></td></tr>
+        <tr><td>記憶模糊的輕反應（名冊中多位）</td><td>看著這個名字，想不起是什麼樣的人。</td><td><span class="st">新・Proposed</span></td></tr>
+        <tr><td>第一次翻開名單（兩句）</td><td>大多數的名字，想不起臉。／只有幾個名字，讓視線停了一下。</td><td><span class="st">新・Proposed</span></td></tr>
+        <tr><td>點到還記得的名字（4位，各一次）</td><td>這個名字，還記得。</td><td><span class="st">新・Proposed</span></td></tr>
+        <tr><td>還記得的人都打過之後（一次）</td><td>記得的那幾個名字，都打過了。</td><td><span class="st">新・Proposed</span></td></tr>
+        <tr><td>重撥已談過的號碼</td><td>剛才已經打過這個號碼了。</td><td><span class="st">新・Proposed</span></td></tr>
+        <tr><td>新井（簡短候選）</td><td>喂？……抱歉，真的沒什麼印象了。／沒關係，突然打來，打擾了。</td><td><span class="st">節錄原稿・Proposed</span></td></tr>
+        <tr><td>石田（簡短候選）</td><td>記得啊，我們以前同班嘛。好久不見！／好久不見。</td><td><span class="st">節錄原稿・Proposed</span></td></tr>
+        <tr><td>背景31位的短接線</td><td>名冊候選中的5種模板（見上表）</td><td><span class="st">Proposed（v762名冊）</span></td></tr>
+        <tr><td>110／119／117／錯號</td><td>同v761</td><td><span class="st">Proposed（v759稿）</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">「還記得」只是記得名字，不代表交情或往事，也不新增任何人物關係。「想不起」是久別同學的普通淡忘，不是新的醫療設定；名冊中有多位會有這句，畫面上不給特別顏色、空欄或記號，不能靠刪去法找出某一個人。沒有新增事故或女孩相關的線索。</p>
+  </section>
+
+  <section>
+    <h2>操作規則</h2>
+    <ul class="rules">
+      <li>每個按鍵、名冊列、翻頁、開關、掛斷都至少48×48；›為64。大字只放大文字，按鍵不縮。</li>
+      <li>只有名單會捲動；翻頁列、撥號盤、字幕卡、頁面本身不捲動。翻頁後名單回到該頁頂端。</li>
+      <li>撥出鍵：空白時停用並寫明「先輸入號碼」。撥出／掛斷同一位置，切換後0.5秒內的第二下不算。</li>
+      <li>Enter：焦點在號碼區時撥出；焦點在按鈕上只按那顆；長按不重複。輸入法組字中的按鍵全部忽略；號碼區不是文字框。</li>
+      <li>110、119各自記錄，在該號碼「真正接通」那一刻成立；響鈴前掛斷不算；之後只有同一個號碼在撥出前攔下，另一個號碼第一次仍會接通（Creator 2026-11-30更正）。</li>
+      <li>117以Asia/Tokyo；訊號那一刻重新讀時鐘並以那個值顯示；不連外部校時。</li>
+      <li>音效即時合成、輕音量，第一次按鍵後才建立；關掉音效字幕照常。</li>
+      <li>沒有 tel:、視窗彈出、通話權限、定位或儲存。網路只有一處：撥177時對專案自己的天氣代理送一次查詢（不帶帳號、位置或個人資料）。</li>
+    </ul>
+  </section>
+
+  <section class="open-items">
+    <h2>還沒做／這輪不驗</h2>
+    <ul>
+      <li>未接入遊戲；原四位的完整原稿通話、劇情門檻（打完之後該進哪一段）與緊急紀錄、引導是否已讀的正式存檔由主線owner接上。</li>
+      <li>引導的三句新台詞、淡下去的表現與時機都是Proposed；Creator的敘事體驗驗收仍Open。</li>
+      <li>名冊的名字語感、地址印刷擬真、號碼局碼仍是候選；是否等於「全班」、是否含主角與女孩尚未決定，本樣張不作任何暗示。</li>
+      <li>日語語音、正式音效、手機實機（Not tested）、Creator的敘事體驗驗收。</li>
+    </ul>
+  </section>
+</main>
+<script src="directory.js"></script>
+<script src="phone.js"></script>
+<script>
+(() => {
+  const frames = [...document.querySelectorAll('.frame')];
+  for (const f of frames) {
+    const w = +f.dataset.w, h = +f.dataset.h;
+    const box = document.createElement('div'); box.className = 'frame-box';
+    const inner = document.createElement('div'); inner.className = 'frame-inner'; inner.style.width = w + 'px'; inner.style.height = h + 'px';
+    inner.setAttribute('aria-hidden', 'true');
+    box.style.maxWidth = w + 'px'; box.append(inner); f.prepend(box);
+    PhoneSpecimen.preset(inner, f.dataset.preset, {textSize: f.dataset.text || 'normal'});
+  }
+  const fit = () => { for (const f of frames) { const box = f.firstElementChild, inner = box.firstElementChild, w = +f.dataset.w, h = +f.dataset.h;
+    const s = Math.min(1, box.clientWidth / w); inner.style.transform = `scale(${s})`; box.style.height = (h * s) + 'px'; } };
+  fit(); addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>
