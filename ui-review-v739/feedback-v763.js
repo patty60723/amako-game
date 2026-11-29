@@ -9,5 +9,10 @@
     const response=await fetch(url,{method,credentials:'omit',headers:method==='POST'?{'Content-Type':'application/json'}:{},...(body?{body:JSON.stringify(body)}:{})});
     const result=await response.json();if(!response.ok)throw new Error(result.message||'留言暫時無法載入，請稍後再試。');return result;
   }
-  window.AmakoFeedback={post,person,configured:!!endpoint,list:before=>request('GET',null,before),publish:body=>request('POST',body)};
+  const authorComments=[
+    '電話除了找同學，也藏了一些小東西。',
+    '117 可以聽時間；177 是遊戲裡的小彩蛋，會帶來現實的東京天氣預報。',
+    '在遊戲裡輸入號碼就能試試，不會真的撥出電話。'
+  ];
+  window.AmakoFeedback={post,person,authorComments,configured:!!endpoint,list:before=>request('GET',null,before),publish:body=>request('POST',body)};
 })();
