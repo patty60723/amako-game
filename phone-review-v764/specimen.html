@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>撥號操作樣張</title>
+<meta name="description" content="通訊錄＋撥號盤操作樣張 v761（Proposed，未接遊戲，不會撥出任何真實電話）">
+<link rel="stylesheet" href="phone.css">
+<style>
+html,body{margin:0;height:100%;background:#bcc6c1;overflow:hidden}
+#app{position:fixed;inset:0;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+</style>
+</head>
+<body>
+<main id="app" aria-label="撥號操作樣張"></main>
+<script src="directory.js"></script>
+<script src="phone.js"></script>
+<script>window.phoneSpecimen = PhoneSpecimen.mount(document.getElementById('app'));</script>
+</body>
+</html>
