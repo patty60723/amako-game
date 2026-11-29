@@ -1,0 +1,19 @@
+/* Product frame experiment: portrait when space permits; reading width wins on short landscape. */
+body[data-app=mail] main{display:flex;justify-content:flex-end;align-items:center}
+body[data-app=mail] .shell,body[data-app=mail] .letter-layout{height:100%;max-height:780px;width:auto;aspect-ratio:9/16;min-width:min(360px,100%);max-width:min(440px,100%);flex-shrink:0;border:1px solid #8ca7b680;border-radius:17px}
+body[data-app=mail] .shell{flex-direction:column}
+body[data-app=mail] .rail{width:100%;height:56px;padding:3px 8px;order:2;display:flex;flex-direction:row;align-items:center;border-right:0;border-top:1px solid #8ca7b655;gap:3px}
+body[data-app=mail] .rail .brand{display:none}
+body[data-app=mail] .rail button{flex:1;text-align:center;font-size:16px;min-height:48px;padding:7px}
+body[data-app=mail] .rail button.active{box-shadow:inset 0 -3px var(--accent)}
+body[data-app=mail] .workspace{width:100%;min-height:0}
+body[data-app=mail] .letter-layout{display:block}
+body[data-app=mail] .scene{display:none}
+body[data-app=mail] .letter-pane{height:100%;width:100%}
+body[data-app=mail] .mail-row{gap:10px;padding:16px 3px;min-height:85px}
+body[data-app=mail] .list{padding:0 14px}
+body[data-app=mail] .top{padding:5px 12px;gap:6px;min-height:52px}
+body[data-app=mail] .letter-body{padding:16px 20px}
+body[data-app=mail] .bottom{padding:5px 12px;min-height:56px}
+@media(min-height:650px){body[data-app=mail] main{padding-right:5vw}body[data-app=mail] .letter-body{line-height:1.75}}
+@media(max-width:600px){body[data-app=mail] .shell,body[data-app=mail] .letter-layout{min-width:min(350px,100%);border-radius:12px}body[data-app=mail] .top h1{font-size:18px}body[data-app=mail].large .top h1{font-size:21px}}
