@@ -3,6 +3,7 @@
 
 .scene{background-position:left center}
 .letter-pane .top > button[aria-label="收起信件"]{margin-left:auto;flex-shrink:0}
+.post-interaction{border-top:1px solid var(--line);padding:14px 6px 24px}.reaction-actions{display:flex;align-items:center;gap:8px;font-size:.8em}.like[aria-pressed=true]{background:var(--sheet);font-weight:600}.reaction-count{font-size:.8em}.comment-composer{display:flex;align-items:flex-end;gap:10px;margin-top:12px}.comment-composer textarea{flex:1;min-width:0;min-height:72px;resize:none;border:1px solid var(--line);border-radius:6px;background:#ffffff80;padding:12px;font-size:.8em;line-height:1.5;touch-action:pan-y}.comment{border-left:2px solid var(--line);padding:8px 14px;margin:12px 0;font-size:.8em}.comment strong{font-weight:500}.comment p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:6px 0}
 
 /* v741: retain the scene outside the product surface, preserve reading height. */
 main{background:#b0bcbd url('media/desk.png') left center/cover no-repeat;padding:clamp(8px,2vh,16px) clamp(12px,2vw,24px)}
