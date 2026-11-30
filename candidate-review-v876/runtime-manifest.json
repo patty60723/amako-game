@@ -1,5 +1,5 @@
 {
-  "version": "v864",
+  "version": "v876",
   "status": "Development candidate; creator experience review open",
   "files": [
     {
@@ -14,8 +14,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 52523,
-      "sha256": "8f04af02ebb07ab04349163984a36e6cae20304454bde90fc25f3aba796df15d"
+      "bytes": 52718,
+      "sha256": "497c43b3a6657355beae18e76b5d1c50a079b738c1dc877717d8e69733031261"
     },
     {
       "path": "index.js",
@@ -24,8 +24,8 @@
     },
     {
       "path": "index.pck",
-      "bytes": 102981988,
-      "sha256": "dca222f5619416ff844e45ca49b0680774cca3d4d10e035e22a08b494b287a6a"
+      "bytes": 103021032,
+      "sha256": "4b10d23c159e5fa64656f594ed5de956f69dca12456e80bb1b267b066849bfd1"
     },
     {
       "path": "index.png",
@@ -51,6 +51,16 @@
       "path": "media/bag-watercolor-v01.png",
       "bytes": 1365916,
       "sha256": "b4957830e9e7458ce4b523c55262cfbce0f5bbdee9c131960a7d1f5df5d611eb"
+    },
+    {
+      "path": "media/connect-preview-jp-v866.ttf",
+      "bytes": 5396,
+      "sha256": "3672ddabdd9c336f4f81bcef4a7a56294203250640103d512c0be832df5a5fad"
+    },
+    {
+      "path": "media/connect-preview-v866.ttf",
+      "bytes": 681752,
+      "sha256": "29de2914be9946225fc48aaa8bd4de91b3d7c7ffb91a1e00bb2553e9c92c3333"
     },
     {
       "path": "media/hero-umbrella-inventory-v01.png",
