@@ -1,0 +1,7 @@
+.referral-card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 14px;align-items:center;min-width:min(280px,70vw);max-width:100%;box-sizing:border-box}
+.referral-card .face{grid-row:span 2}
+.referral-card strong,.referral-card .eyebrow{overflow-wrap:anywhere}
+.referral-card button{grid-column:1/-1;min-height:48px}
+.chat-bottom:has([role="status"]){flex-wrap:wrap}
+.chat-bottom>[role="status"]{flex:1 0 100%;margin:0;padding:4px 12px}
+.new-messages.referral-new-messages{position:static;align-self:flex-end;flex-shrink:0;margin:0 14px 4px;min-height:40px;box-shadow:none}
