@@ -147,6 +147,90 @@ body {
     }
   }) });
 })();
+</script><script id="amako-mobile-fullscreen-bootstrap">// Browser launch only. No game progress, storage keys or scene ownership.
+(() => {
+  'use strict';
+  if (window.amakoMobileFullscreenV795) return;
+  window.amakoMobileFullscreenV795 = true;
+  function install() {
+    const mobile = navigator.maxTouchPoints > 0 && (matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent));
+    if (!mobile) return;
+    const html = document.documentElement;
+    const fullElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+    const fullRequest = () => html.requestFullscreen || html.webkitRequestFullscreen;
+    const css = document.createElement('style');
+    css.textContent = `
+#amako-mobile-launch,#amako-fullscreen-retry,#amako-orientation-status{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;box-sizing:border-box;color:#edf0ec}
+#amako-mobile-launch{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:rgba(19,26,32,.94);padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));overflow:auto;touch-action:auto}
+#amako-mobile-launch[hidden],#amako-fullscreen-retry[hidden],#amako-orientation-status[hidden]{display:none!important}
+#amako-mobile-launch section{width:min(100%,360px);text-align:center;margin:auto}
+#amako-mobile-launch h1{font-size:36px;letter-spacing:.22em;font-weight:400;margin:0 0 18px}
+#amako-mobile-launch p{font-size:16px;line-height:1.6;color:#ccd5d7;margin:0 0 22px}
+#amako-mobile-launch button,#amako-fullscreen-retry,#amako-orientation-status button{border:1px solid #8ca7b6;border-radius:5px;min-height:48px;font:inherit;cursor:pointer;touch-action:manipulation}
+#amako-mobile-launch button{display:block;width:100%;padding:12px 16px;background:#edf0ec;color:#253844;font-size:18px}
+#amako-mobile-launch #amako-windowed-start{margin-top:10px;background:transparent;color:#edf0ec}
+#amako-mobile-launch button:focus-visible,#amako-fullscreen-retry:focus-visible,#amako-orientation-status button:focus-visible{outline:3px solid #e1ad2f;outline-offset:3px}
+#amako-fullscreen-retry{position:fixed;z-index:2147483590;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));padding:8px 12px;background:#253844ed;color:#edf0ec;font-size:14px}
+#amako-orientation-status{position:fixed;z-index:2147483601;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(380px,calc(100% - 32px));display:flex;gap:12px;align-items:center;padding:8px 12px;background:#253844f5;border-radius:6px;font-size:14px;line-height:1.5;touch-action:auto}
+#amako-orientation-status button{flex:none;min-width:48px;background:transparent;color:inherit}
+@media(max-height:380px){#amako-mobile-launch{padding:12px 20px}#amako-mobile-launch h1{font-size:26px;margin-bottom:8px}#amako-mobile-launch p{margin-bottom:12px}#amako-mobile-launch button{padding:8px 12px}}
+`;
+    document.head.append(css);
+    const gate = document.createElement('div');
+    gate.id = 'amako-mobile-launch';gate.setAttribute('role','dialog');gate.setAttribute('aria-modal','true');gate.setAttribute('aria-labelledby','amako-mobile-launch-title');
+    gate.innerHTML = '<section><h1 id="amako-mobile-launch-title">雨子</h1><p>以全螢幕橫向遊玩，閱讀會更舒適。</p><button type="button" id="amako-enter-fullscreen">全螢幕開始</button><button type="button" id="amako-windowed-start">直接開始</button></section>';
+    const retry = document.createElement('button');retry.id='amako-fullscreen-retry';retry.type='button';retry.textContent='全螢幕';retry.hidden=true;retry.setAttribute('aria-label','重新進入全螢幕');
+    const status = document.createElement('div');status.id='amako-orientation-status';status.hidden=true;
+    const statusText = document.createElement('span');statusText.setAttribute('role','status');statusText.setAttribute('aria-live','polite');
+    const close = document.createElement('button');close.type='button';close.textContent='關閉';close.setAttribute('aria-label','關閉螢幕方向提示');status.append(statusText,close);
+    // The game rotates BODY as a compatibility fallback. Browser chrome controls
+    // are siblings of BODY so the launch dialog remains upright in portrait.
+    html.append(gate,retry,status);
+    const previousInert=document.body.inert;document.body.inert=true;
+    const start=gate.querySelector('#amako-enter-fullscreen'),windowed=gate.querySelector('#amako-windowed-start');
+    let entered=false,busy=false,epoch=0,noticeTimer=0;
+    const bounded=promise=>new Promise((resolve,reject)=>{const id=setTimeout(()=>reject(new Error('timeout')),4000);Promise.resolve(promise).then(v=>{clearTimeout(id);resolve(v);},e=>{clearTimeout(id);reject(e);});});
+    function notify(text){clearTimeout(noticeTimer);statusText.textContent=text;status.hidden=false;noticeTimer=setTimeout(()=>{status.hidden=true;},4500);}
+    close.onclick=()=>{clearTimeout(noticeTimer);status.hidden=true;};
+    function showGame(){entered=true;gate.hidden=true;document.body.inert=previousInert;retry.hidden=!!fullElement()||typeof fullRequest()!=='function';window.amakoFitViewport?.();}
+    function changed(){
+      retry.hidden=!entered||!!fullElement()||typeof fullRequest()!=='function';
+      if(entered&&!fullElement()){epoch++;busy=false;retry.disabled=false;html.dataset.mobileFullscreen='windowed';}
+      window.amakoFitViewport?.();
+    }
+    async function launch(){
+      if(busy)return;
+      busy=true;retry.disabled=true;const run=++epoch;showGame();status.hidden=true;
+      try{
+        if(!fullElement()){
+          const request=fullRequest();if(typeof request!=='function'){html.dataset.mobileFullscreen='unsupported';notify('此瀏覽器不支援全螢幕，可直接遊玩。');return;}
+          // Invoke synchronously in this trusted click; await only afterwards.
+          await bounded(request.call(html));
+        }
+        if(run!==epoch||!fullElement())return;
+        html.dataset.mobileFullscreen='active';
+        try{
+          if(typeof screen.orientation?.lock!=='function')throw new Error('unsupported');
+          await bounded(screen.orientation.lock('landscape'));
+          if(run===epoch&&fullElement())html.dataset.mobileOrientation='locked';
+        }catch(_){
+          if(run===epoch&&fullElement()){html.dataset.mobileOrientation='fallback';notify('無法自動切換方向時，請將手機橫放。');}
+        }
+      }catch(_){
+        if(run===epoch){html.dataset.mobileFullscreen='windowed';notify('未能開啟全螢幕，仍可直接遊玩。');}
+      }finally{
+        if(run===epoch){busy=false;retry.disabled=false;retry.hidden=!!fullElement()||typeof fullRequest()!=='function';}
+        window.amakoFitViewport?.();
+      }
+    }
+    start.onclick=launch;retry.onclick=launch;
+    windowed.onclick=()=>{showGame();html.dataset.mobileFullscreen=fullElement()?'active':'windowed';};
+    gate.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();windowed.click();}if(e.key==='Tab'){const first=e.shiftKey?start:windowed,last=e.shiftKey?windowed:start;if(document.activeElement===first){e.preventDefault();last.focus();}}});
+    document.addEventListener('fullscreenchange',changed);document.addEventListener('webkitfullscreenchange',changed);
+    requestAnimationFrame(()=>start.focus({preventScroll:true}));
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+})();
 </script></head>
 	<body>
 		<canvas id="canvas">

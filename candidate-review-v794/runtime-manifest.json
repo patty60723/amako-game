@@ -14,8 +14,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 8652,
-      "sha256": "d28d8b5bd94c203d5bb6f136f7625008f4ec9b9c3cbd5c151da6e946db3eb0d7"
+      "bytes": 16629,
+      "sha256": "82440d1cc3b5bf2842f78e00f47dd60b26eff23b5926f78798e439fcb7152ac5"
     },
     {
       "path": "index.js",
@@ -77,5 +77,6 @@
       "bytes": 2870881,
       "sha256": "b53f2fee69df63d534916db7ce0fdf13b915363ab734c40573f9f7330491483d"
     }
-  ]
+  ],
+  "mobile_shell_version": "v795"
 }
