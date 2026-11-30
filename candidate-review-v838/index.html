@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+	<head><meta name="robots" content="noindex,nofollow">
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>雨子｜四章試玩</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #242424;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		
+	<style id="amako-native-reader-touch">body.amako-landscape{touch-action:auto}body.amako-landscape #amako-web-controls,body.amako-landscape #amako-web-controls.mail-window #amako-web-reading,#amako-ch02-ui #amako-ch02-letter-reading{touch-action:auto}</style><script id="amako-build-identity-bootstrap">// Read-only release label. The URL identifies a packaged review, never a save.
+(() => {
+  'use strict';
+  const key = 'AmakoBuildIdentity';
+  if (window[key]) return;
+  const match = /(?:^|\/)candidate-review-v([0-9]+)\/index\.html$/.exec(location.pathname);
+  if (!match) return;
+  const release = 'v' + match[1], text = '試玩版 ' + release;
+  const selector = '#amako-title-screen,.amako-settings-body';
+  const labels = new Set(), owned = new WeakMap();
+  const style = document.createElement('style');
+  style.dataset.amakoBuildIdentity = 'style';
+  style.textContent = `
+.amako-build-identity{font-family:var(--amako-ui-font-family,inherit);font-size:12px;line-height:1.4;font-weight:400;letter-spacing:.03em;color:inherit;opacity:.72;pointer-events:none;user-select:none;white-space:nowrap}
+#amako-title-screen>.amako-build-identity{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));max-width:calc(100% - 24px)}
+#amako-title-screen.ar-settings>.amako-build-identity{display:none}
+.amako-settings-body>.amako-build-identity{display:block;text-align:right;margin:4px 0 0}
+`;
+  (document.head || document.documentElement).append(style);
+  function ensure(target) {
+    if (!target.isConnected || !target.matches(selector)) return;
+    const existing = owned.get(target);
+    if (existing?.parentNode === target) { labels.add(existing); return; }
+    const label = existing || document.createElement('small');
+    label.className = 'amako-build-identity';
+    label.dataset.amakoBuildIdentity = release;
+    label.textContent = text;
+    if (!existing) { owned.set(target, label); labels.add(label); }
+    target.append(label);
+  }
+  function inspect(node) {
+    if (!(node instanceof Element)) return;
+    if (node.matches(selector)) ensure(node);
+    for (const target of node.querySelectorAll(selector)) ensure(target);
+  }
+  for (const target of document.querySelectorAll(selector)) ensure(target);
+  const observer = new MutationObserver(records => {
+    // Do not retain destroyed settings roots through their detached labels.
+    for (const label of labels) if (!label.isConnected) labels.delete(label);
+    for (const record of records) {
+      // Owners may replace children or destroy/recreate a settings view. Repair
+      // only the affected owner/new subtree, never redraw or rescan the page.
+      if (record.target instanceof Element && record.target.matches(selector)) ensure(record.target);
+      for (const node of record.addedNodes) inspect(node);
+    }
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  Object.defineProperty(window, key, { configurable: true, value: Object.freeze({
+    release,
+    dispose() {
+      observer.disconnect();
+      for (const label of labels) label.remove();
+      labels.clear();style.remove();delete window[key];
+    }
+  }) });
+})();
+</script><script id="amako-mail-history-bootstrap">// Read-only library over owner-proven entries. Never reads storage or sends actions.
+(() => {
+ 'use strict';
+ const names={ch01:'第一章',ch02:'第二章',ch03:'第三章',ch04:'第四章'};
+ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
+ function attach({frame,scroller,launcherHost,onCovered=()=>{}}){
+  let model={},opened=false,disposed=false,screen='list',folder='incoming',selected='',context='',snapshot=null;
+  const launcher=el('button','mail-history-launch','信件');launcher.hidden=true;launcher.type='button';launcher.setAttribute('aria-label','開啟信件列表');launcherHost.append(launcher);
+  const overlay=el('section','mail-history-v823');overlay.hidden=true;overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','來自遠方信件列表');overlay.setAttribute('aria-modal','true');
+  const style=el('style');style.textContent=`
+   #amako-ch02-ui .mail-history-launch,#amako-web-controls .mail-history-launch{min-height:48px;min-width:48px;height:48px;padding:4px;font:inherit;font-size:14px;border:1px solid #b8c9d6;background:transparent;color:#eef3f6;border-radius:4px;flex:none;pointer-events:auto}
+   .mail-history-v823{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;min-height:0;background:#e9f0f4;color:#1b2838;pointer-events:auto;font-family:inherit}
+   .mail-history-v823[hidden],.mail-history-v823 [hidden]{display:none!important}
+   #amako-ch02-letter .mail-history-v823 .mh-header,#amako-web-controls .mail-history-v823 .mh-header{display:flex;align-items:center;gap:8px;background:#23406b;color:#eef3f6;padding:4px 10px 8px;flex:none;border-bottom:4px solid transparent;border-image:repeating-linear-gradient(135deg,#23406b 0 7px,#eef3f6 7px 12px,#b3362f 12px 19px,#eef3f6 19px 24px) 4}
+   .mail-history-v823 .mh-brand{display:flex;align-items:center;gap:6px;font-size:14px;line-height:1.4}.mail-history-v823 .mh-brand img{width:24px;height:24px}
+   #amako-ch02-letter .mail-history-v823 .mh-heading,#amako-web-controls .mail-history-v823 .mh-heading{font-size:18px;line-height:1.4;margin:0;font-weight:600;color:inherit}
+   #amako-ch02-ui .mail-history-v823 .mh-back,#amako-web-controls .mail-history-v823 .mh-back{min-height:48px;min-width:48px;height:48px;width:48px;background:transparent;color:#eef3f6;border:0;padding:0;font-size:32px;flex:none}
+   .mail-history-v823 .mh-tabs{display:flex;gap:4px;padding:4px 8px;border-bottom:1px solid #b8c9d6;flex:none}
+   #amako-ch02-ui .mail-history-v823 .mh-tab,#amako-web-controls .mail-history-v823 .mh-tab{flex:1;min-height:48px;padding:4px;background:#e9f0f4;color:#23406b;border:0;border-radius:0;font-size:16px}
+   .mail-history-v823 .mh-tab[aria-selected=true]{box-shadow:inset 0 -3px #23406b}
+   .mail-history-v823 .mh-scroll{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;touch-action:auto;padding:12px 18px;scrollbar-gutter:stable}
+   .mail-history-v823 .mh-paper{font-size:var(--amako-ui-mail-font-size,21px);line-height:var(--amako-ui-mail-line-height,1.85)}
+   .mail-history-v823 .mh-paper p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 var(--amako-ui-mail-paragraph-gap,1.1em)}
+   #amako-ch02-ui .mail-history-v823 .mh-row,#amako-web-controls .mail-history-v823 .mh-row{display:block;width:100%;min-height:72px;text-align:left;padding:12px 4px;margin:0;background:transparent;color:#1b2838;border:0;border-bottom:1px solid #b8c9d6;border-radius:0;font-size:18px;line-height:1.5;touch-action:auto}
+   .mail-history-v823 .mh-preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;color:#566a7d}.mail-history-v823 .mh-meta{display:block;font-size:14px;color:#566a7d}.mail-history-v823 .mh-empty,.mail-history-v823 .mh-status{font-size:16px;line-height:1.6;margin:0}
+   .mail-history-v823 .mh-status{padding:4px 14px;color:#566a7d;flex:none}
+  `;
+  const header=el('header','mh-header'),back=el('button','mh-back','‹'),title=el('h2','mh-heading','信件'),headCopy=el('div'),brand=el('div','mh-brand');back.type='button';
+  const originalLogo=frame.querySelector('.penpal-logo');if(originalLogo)brand.append(originalLogo.cloneNode(false));brand.append(el('span',null,'來自遠方'));headCopy.append(brand,title);header.append(back,headCopy);
+  const tabs=el('nav','mh-tabs');tabs.setAttribute('aria-label','信件分類');tabs.setAttribute('role','tablist');
+  const content=el('div','mh-scroll');content.tabIndex=0;content.setAttribute('aria-label','歷史信件內容');const note=el('p','mh-status');overlay.append(style,header,tabs,content,note);frame.append(overlay);
+  function entries(){const source=model.history,valid=source?.schema==='amako.mail-history/v823'?source.entries:[],current=model.current;const rows=(Array.isArray(valid)?valid:[]).filter(e=>e&&names[e.chapter]&&e.id===e.chapter+'-'+e.direction&&['incoming','reply'].includes(e.direction)&&Number.isInteger(e.ordinal)&&e.ordinal>=1&&e.ordinal<=4&&e.readOnly===true&&Array.isArray(e.paragraphs)&&e.paragraphs.every(p=>typeof p==='string')&&typeof e.source_version==='string'&&/^[0-9a-f]{64}$/.test(e.source_version)).map(e=>({...e,current:false}));
+   if(current&&names[current.chapter]&&Array.isArray(current.paragraphs)){const id=current.chapter+'-'+current.direction;return[...rows.filter(e=>e.id!==id),{...current,id,current:true}].sort((a,b)=>b.ordinal-a.ordinal);}
+   return rows.sort((a,b)=>b.ordinal-a.ordinal);
+  }
+  function button(text,fn,cls){const b=el('button',cls,text);b.type='button';let press=null;b.addEventListener('pointerdown',e=>{press=e.isPrimary&&e.button===0?{x:e.clientX,y:e.clientY,top:content.scrollTop}:null;});b.addEventListener('pointermove',e=>{if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>10)press=null;});b.addEventListener('pointercancel',()=>{press=null;});b.addEventListener('click',e=>{e.stopPropagation();const p=press;press=null;if(disposed||!opened||!b.isConnected)return;if(e.detail!==0&&(!p||p.top!==content.scrollTop||Math.hypot(e.clientX-p.x,e.clientY-p.y)>10))return;fn();});return b;}
+  function render(){if(!opened)return;const list=entries();tabs.replaceChildren();content.replaceChildren();back.setAttribute('aria-label',screen==='past'?'返回信件列表':'返回目前信件');note.textContent=model.history?.status==='partial'?'部分歷史信件暫時無法讀取。':'';
+   if(screen==='past'){const entry=list.find(e=>e.id===selected&&!e.current);if(!entry){screen='list';render();return;}title.textContent=entry.direction==='incoming'?'台灣的筆友':'我的回信';tabs.hidden=true;const paper=el('article','mh-paper');paper.dataset.entryId=entry.id;paper.setAttribute('aria-label','歷史信件全文，僅供閱讀');for(const p of entry.paragraphs)paper.append(el('p',null,p));content.append(paper);note.textContent=names[entry.chapter]+'・僅供閱讀';}
+   else{tabs.hidden=false;title.textContent='信件';for(const [id,label]of[['incoming','來信'],['draft','草稿'],['sent','寄出']]){const b=button(label,()=>{folder=id;render();},'mh-tab');b.setAttribute('role','tab');b.setAttribute('aria-selected',String(folder===id));tabs.append(b);}const rows=list.filter(e=>folder==='incoming'?e.direction==='incoming':folder==='draft'?e.current&&e.direction==='reply'&&!e.readOnly:e.direction==='reply'&&e.readOnly);for(const entry of rows){const b=button(entry.direction==='incoming'?'台灣的筆友':'我的回信',()=>{if(entry.current){close(true);return;}selected=entry.id;screen='past';render();},'mh-row');b.dataset.entryId=entry.id;b.dataset.current=String(entry.current);b.append(el('span','mh-meta',names[entry.chapter]+(entry.current?'・目前開啟的信件':entry.direction==='reply'?'・已寄出':'・來信')));b.append(el('span','mh-preview',Array.from(entry.paragraphs.join(' ')).slice(0,80).join('')));content.append(b);}if(!rows.length)content.append(el('p','mh-empty',folder==='draft'?'沒有草稿。':'這裡還沒有信件。'));}
+   content.scrollTop=0;
+  }
+  function open(){if(disposed||opened||launcher.disabled)return;opened=true;screen='list';folder=model.current?.direction==='incoming'?'incoming':model.current?.readOnly?'sent':'draft';snapshot={top:scroller.scrollTop,inert:[...frame.children].filter(n=>n!==overlay).map(n=>({n,inert:n.inert}))};for(const item of snapshot.inert)item.n.inert=true;overlay.hidden=false;onCovered(true);render();back.focus({preventScroll:true});}
+  function close(focus=false){if(!opened)return;opened=false;overlay.hidden=true;for(const item of snapshot?.inert||[])if(item.n.isConnected)item.n.inert=item.inert;if(snapshot)scroller.scrollTop=snapshot.top;snapshot=null;onCovered(false);if(focus&&launcher.isConnected)launcher.focus({preventScroll:true});}
+  const onBack=()=>{if(screen==='past'){screen='list';render();back.focus({preventScroll:true});}else close(true);};back.addEventListener('click',onBack);launcher.addEventListener('click',open);
+  const key=event=>{if(!opened)return;event.stopImmediatePropagation();if(event.key==='Escape'){event.preventDefault();onBack();}else if(event.key==='Tab'){const nodes=[...overlay.querySelectorAll('button:not(:disabled),[tabindex="0"]')].filter(n=>n.getClientRects().length);if(nodes.length){event.preventDefault();const at=nodes.indexOf(document.activeElement);nodes[(at+(event.shiftKey?-1:1)+nodes.length)%nodes.length].focus({preventScroll:true});}}};
+  const pointer=event=>{if(opened&&!overlay.contains(event.target)){event.preventDefault();event.stopImmediatePropagation();}};window.addEventListener('keydown',key,true);window.addEventListener('pointerdown',pointer,true);window.addEventListener('click',pointer,true);
+  const visibility=()=>{if(document.hidden)close();launcher.disabled=!model.active||!!model.paused||!!model.hidden||!!model.pending||document.hidden;};document.addEventListener('visibilitychange',visibility);
+  function update(next){if(disposed)return;const nextContext=JSON.stringify([next.current?.chapter,next.current?.direction,next.current?.source_version,next.current?.readOnly]);if(opened&&(!next.active||next.paused||next.hidden||document.hidden||context!==nextContext))close();context=nextContext;model=next;launcher.disabled=!next.active||!!next.paused||!!next.hidden||!!next.pending||document.hidden;launcher.hidden=!next.active;}
+  return{update,isOpen:()=>opened,close:()=>close(),dispose(){if(disposed)return;close();disposed=true;window.removeEventListener('keydown',key,true);window.removeEventListener('pointerdown',pointer,true);window.removeEventListener('click',pointer,true);document.removeEventListener('visibilitychange',visibility);back.removeEventListener('click',onBack);launcher.removeEventListener('click',open);launcher.remove();overlay.remove();}};
+ }
+ window.AmakoMailHistoryV823={attach};
+})();
+</script><script id="amako-reply-typing-bootstrap">// Display-only writing. Never edits source text, reading anchors or story state.
+(() => {
+ 'use strict';
+ const seen=new Set();
+ function attach({body,scroller,toolbar,onBusy=()=>{}}){
+  let model={},key='',token='',busy=false,disposed=false,timer=0,revealed=0,total=0,parts=[];
+  const frame=body.closest('#amako-ch02-letter,#amako-web-controls')||scroller;
+  const tools=document.createElement('div');tools.className='reply-typing-tools';tools.hidden=true;
+  const skip=document.createElement('button');skip.type='button';skip.textContent='顯示全文';skip.setAttribute('aria-label','顯示回信全文');tools.append(skip);toolbar.prepend(tools);
+  const style=document.createElement('style');style.textContent=`
+   .reply-typing-tools[hidden]{display:none!important}.reply-typing-tools{grid-column:1/-1;width:100%;flex:none}
+   #amako-ch02-ui .reply-typing-tools button,#amako-web-controls .reply-typing-tools button{width:100%;min-height:48px;padding:6px 12px;font:inherit;font-size:16px;background:#23406b!important;border:1px solid #23406b!important;color:#fff!important;border-radius:4px;pointer-events:auto;touch-action:manipulation}
+   .reply-typing-running #amako-ch02-letter-finish,.reply-typing-running #amako-continuous-finish{display:none!important}
+  `;tools.append(style);
+  function setBusy(value){if(busy===value)return;busy=value;tools.hidden=!value;frame.classList.toggle('reply-typing-running',value);queueMicrotask(()=>{if(!disposed)onBusy(busy);});}
+  function restore(){for(const p of parts){p.node.style.clipPath=p.clip;p.node.style.visibility=p.visibility;}parts=[];}
+  function finish(){clearInterval(timer);timer=0;restore();setBusy(false);}
+  function paint(force=false){let remaining=revealed;for(const p of parts){const count=Math.min(remaining,p.offsets.length-1);remaining=Math.max(0,remaining-count);if(!force&&p.lastCount===count)continue;p.lastCount=count;
+    if(count<=0){p.node.style.visibility='hidden';continue;}
+    p.node.style.visibility=p.visibility||'visible';
+    if(count>=p.offsets.length-1){p.node.style.clipPath=p.clip;continue;}
+    const text=p.node.firstChild;if(!text||text.nodeType!==Node.TEXT_NODE){finish();return;}
+    const range=document.createRange();range.setStart(text,p.offsets[count-1]);range.setEnd(text,p.offsets[count]);const rect=range.getBoundingClientRect(),box=p.node.getBoundingClientRect();
+    // Ratios remain valid through the game's 90-degree CSS frame transform.
+    // Measure in the untransformed paragraph using client rects below.
+    const marker=range.getClientRects()[0];
+    if(!marker||box.width<=0||box.height<=0)continue;
+    let transform=new DOMMatrix();for(let n=p.node;n;n=n.parentElement){const t=getComputedStyle(n).transform;if(t!=='none')transform=new DOMMatrix(t).multiply(transform);}
+    const rotated=Math.abs(transform.b)>Math.abs(transform.a);
+    const top=rotated?Math.max(0,(box.right-rect.right)/Math.max(.001,Math.abs(transform.c))):Math.max(0,(rect.top-box.top)/Math.max(.001,Math.abs(transform.d)));
+    const bottom=top+(rotated?rect.width/Math.max(.001,Math.abs(transform.c)):rect.height/Math.max(.001,Math.abs(transform.d)));
+    const x=rotated?(rect.bottom-box.top)/Math.max(.001,Math.abs(transform.b)):(rect.right-box.left)/Math.max(.001,Math.abs(transform.a));
+    p.node.style.clipPath=`polygon(0 0,100% 0,100% ${top}px,${Math.max(0,x)}px ${top}px,${Math.max(0,x)}px ${bottom}px,0 ${bottom}px)`;
+   }}
+  function start(){
+   parts=[...body.children].filter(n=>n.tagName==='P').map(node=>{const offsets=[0];for(const ch of Array.from(node.textContent))offsets.push(offsets.at(-1)+ch.length);return{node,offsets,clip:node.style.clipPath,visibility:node.style.visibility,lastCount:-1};});
+   total=parts.reduce((n,p)=>n+p.offsets.length-1,0);revealed=0;if(!total)return;
+   seen.add(key);setBusy(true);paint();timer=setInterval(()=>{if(disposed||!body.isConnected||document.hidden||!model.active||model.paused||model.hidden){finish();return;}revealed=Math.min(total,revealed+2);paint();if(revealed>=total)finish();},38);
+  }
+  function update(next){if(disposed)return;const changed=key!==next.key,stale=busy&&token!==next.token;model=next;
+   if(changed||stale||!next.active||next.paused||next.hidden||document.hidden||next.readOnly||!next.writing){finish();}
+   if(changed){key=next.key||'';token=next.token||'';if(key&&next.active&&next.writing&&!next.readOnly&&!next.paused&&!next.hidden&&!document.hidden&&Number(next.anchor||0)===0&&!next.complete&&!seen.has(key)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)start();}
+   else token=next.token||'';
+  }
+  const show=event=>{event?.stopPropagation();finish();};skip.addEventListener('click',show);
+  const visibility=()=>{if(document.hidden)finish();};document.addEventListener('visibilitychange',visibility);
+  const resize=()=>{if(busy)paint(true);};window.addEventListener('resize',resize);document.fonts?.addEventListener('loadingdone',resize);
+  const observer=typeof ResizeObserver==='function'?new ResizeObserver(resize):null;observer?.observe(body);
+  return{update,showFull:()=>finish(),isBusy:()=>busy,dispose(){if(disposed)return;disposed=true;finish();observer?.disconnect();skip.removeEventListener('click',show);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('resize',resize);document.fonts?.removeEventListener('loadingdone',resize);tools.remove();}};
+ }
+ window.AmakoReplyTypingV814={attach,resetSession:()=>seen.clear()};
+})();
+</script><script id="amako-penpal-frame-bootstrap">// Presentation decorator only. Original readers own document, anchors and actions.
+(() => {
+  'use strict';
+  const media={"penpal":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij4KPCEtLSBQcm9wb3NlZCB2NzU3IOWAmemBuO+8muOAjOS+huiHqumBoOaWueOAjeWvhOS7tuiAhe+8neWPsOeBo+eahOethuWPi+OAgumBoOaWueWcsOW5s+e3mu+8jOS4jeaYr+S6uuiHieOAgeS4jeaYr+WcsOm7nuato+WFuOOAgiAtLT4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iYyI+PGNpcmNsZSBjeD0iMjQiIGN5PSIyNCIgcj0iMTguMyIvPjwvY2xpcFBhdGg+CjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZDdlNGVlIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2VlZjBlYyIvPjxzdG9wIG9mZnNldD0iLjY2IiBzdG9wLWNvbG9yPSIjZjhlZWRkIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJzZWEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5ZGI4Y2IiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2ZjkwYTkiLz48L2xpbmVhckdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3ciIGN4PSIuNSIgY3k9Ii41IiByPSIuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjZjZmE0IiBzdG9wLW9wYWNpdHk9Ii45Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjZjZmE0IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50Pgo8L2RlZnM+CjxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjIzLjMiIGZpbGw9IiNmYmY3ZWYiIHN0cm9rZT0iIzIzNDA2YiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPGNpcmNsZSBjeD0iMjQiIGN5PSIyNCIgcj0iMjAuODUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2IzMzYyZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIzLjYgNi4zMiIvPgo8Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIyMC44NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjM0MDZiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjMuNiA2LjMyIiBzdHJva2UtZGFzaG9mZnNldD0iLTQuOTYiLz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2MpIj4KPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSJ1cmwoI3NreSkiLz4KPHBhdGggZD0iTTggMTUuNmMzLjQtMS41IDYuOS0xLjMgOS42LjEgMi42LTEuMSA1LjYtLjkgNy40LjQtMy42LjUtMTEgLjYtMTctLjV6IiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9Ii43OCIvPgo8cGF0aCBkPSJNMjcgMTkuNGMyLjQtLjkgNS0uOCA2LjguMiAxLjYtLjUgMy40LS4zIDQuNi41LTIuOS40LTcuOS4zLTExLjQtLjd6IiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9Ii42Ii8+CjxjaXJjbGUgY3g9IjI1LjUiIGN5PSIyOS42IiByPSIxMCIgZmlsbD0idXJsKCNnbG93KSIvPgo8Y2lyY2xlIGN4PSIyNS41IiBjeT0iMjkuNiIgcj0iNS45IiBmaWxsPSIjZWRhNDY2Ii8+CjxwYXRoIGQ9Ik00IDMwYzIuNi0zLjQgNS4yLTUuMyA4LjEtNS4zIDIuNSAwIDQuNCAxLjcgNi42IDUuM3oiIGZpbGw9IiM1ZjdmOTkiLz4KPHBhdGggZD0iTTAgMjkuN2M3LjYtLjkgMTUuNi41IDI0LS4xIDguMi0uNiAxNi40LS41IDI0IC4zVjQ4SDB6IiBmaWxsPSJ1cmwoI3NlYSkiLz4KPHBhdGggZD0iTTIxLjMgMzIuNmg4LjRNMjIuOCAzNS4yaDUuNE0yNCAzNy43aDMiIHN0cm9rZT0iI2YzZDliYiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLW9wYWNpdHk9Ii44NSIvPgo8L2c+CjxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjE4LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIzNDA2YiIgc3Ryb2tlLW9wYWNpdHk9Ii4yOCIgc3Ryb2tlLXdpZHRoPSIuOCIvPgo8L3N2Zz4K","logo":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+DQogICAgICA8cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxMSIgZmlsbD0iIzIzNDA2YiIvPg0KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWVmM2Y2IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICAgICAgPGNpcmNsZSBjeD0iMTkiIGN5PSIyNCIgcj0iMTAuNSIvPg0KICAgICAgICA8cGF0aCBkPSJNMTIuNSAyNy41SDI1LjUiLz4NCiAgICAgICAgPHBhdGggZD0iTTMyIDE4LjVjMS42LTEuNiAzLjQtMS42IDUgMHMzLjQgMS42IDUgMCIvPg0KICAgICAgICA8cGF0aCBkPSJNMzIgMjRjMS42LTEuNiAzLjQtMS42IDUgMHMzLjQgMS42IDUgMCIvPg0KICAgICAgICA8cGF0aCBkPSJNMzIgMjkuNWMxLjYtMS42IDMuNC0xLjYgNSAwczMuNCAxLjYgNSAwIi8+DQogICAgICA8L2c+DQogICAgICA8Y2lyY2xlIGN4PSIxOSIgY3k9IjIyIiByPSIyLjYiIGZpbGw9IiNmZjhmODAiLz4NCiAgICA8L3N2Zz4NCg==","self":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij4KPCEtLSBQcm9wb3NlZCB2NzU3IOWAmemBuO+8muOAjOS+huiHqumBoOaWueOAjeaIkeaWue+8neWknOijoeS6ruiRl+eHiOeahOeql+OAguS4jeaYr+S6uuiHie+8m+S4jeeVq+mbqOOAgeS4jeeVq+WCmOOAgiAtLT4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iYyI+PGNpcmNsZSBjeD0iMjQiIGN5PSIyNCIgcj0iMTguMyIvPjwvY2xpcFBhdGg+CjxsaW5lYXJHcmFkaWVudCBpZD0ibmlnaHQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyZDRmN2UiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxODMwNGYiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImxhbXAiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmYmYxZGMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlZmQzYTIiLz48L2xpbmVhckdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9InNwaWxsIiBjeD0iLjUiIGN5PSIuNSIgcj0iLjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmZDNhMiIgc3RvcC1vcGFjaXR5PSIuMzIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlZmQzYTIiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz4KPGNpcmNsZSBjeD0iMjQiIGN5PSIyNCIgcj0iMjMuMyIgZmlsbD0iIzIzNDA2YiIgc3Ryb2tlPSIjZTlmMGY0IiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIyMC44NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTlmMGY0IiBzdHJva2Utb3BhY2l0eT0iLjM1IiBzdHJva2Utd2lkdGg9IjEiLz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2MpIj4KPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSJ1cmwoI25pZ2h0KSIvPgo8Y2lyY2xlIGN4PSIyNCIgY3k9IjIyLjUiIHI9IjEzIiBmaWxsPSJ1cmwoI3NwaWxsKSIgb3BhY2l0eT0iLjYiLz4KPHJlY3QgeD0iMTUuNCIgeT0iMTMuMiIgd2lkdGg9IjE3LjIiIGhlaWdodD0iMTcuMiIgcng9IjEuNCIgZmlsbD0idXJsKCNsYW1wKSIvPgo8cGF0aCBkPSJNMTYuMyAxNC4xYzIuMyAwIDMuMiA1LjIgMi44IDE1LjRoLTIuOHoiIGZpbGw9IiNkOWI5OGEiIGZpbGwtb3BhY2l0eT0iLjc1Ii8+CjxwYXRoIGQ9Ik0yNCAxMy4ydjE3LjJNMTUuNCAyMS44aDE3LjIiIHN0cm9rZT0iIzIzNDA2YiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHJlY3QgeD0iMTUuNCIgeT0iMTMuMiIgd2lkdGg9IjE3LjIiIGhlaWdodD0iMTcuMiIgcng9IjEuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTlmMGY0IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cGF0aCBkPSJNMTMgMzMuNmgyMiIgc3Ryb2tlPSIjYzlkNmUyIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjwvZz4KPGNpcmNsZSBjeD0iMjQiIGN5PSIyNCIgcj0iMTguMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTlmMGY0IiBzdHJva2Utb3BhY2l0eT0iLjM1IiBzdHJva2Utd2lkdGg9Ii44Ii8+Cjwvc3ZnPgo="};
+  function attach({frame,header,title,status,scroller,footer}) {
+    const originalChildren=[...header.childNodes], oldClass=frame.classList.contains('penpal-frame-v802');
+    let disposed=false,model={};
+    const el=(tag,cls)=>{const n=document.createElement(tag);n.className=cls;return n;};
+    const style=el('style','penpal-style');style.textContent=`
+    #amako-ch02-letter.penpal-frame-v802,#amako-web-controls.mail-window.penpal-frame-v802{left:auto!important;right:3%!important;top:8%!important;bottom:7%!important;width:min(52%,440px)!important;min-width:min(360px,94%)!important;max-height:none!important;padding:0!important;gap:0!important;border:1px solid #b8c9d6;border-radius:14px!important;overflow:hidden;background:#e9f0f4!important;color:#1b2838!important}
+    #amako-web-controls.mail-window.penpal-frame-v802{grid-template-rows:auto minmax(0,1fr) auto!important;column-gap:8px!important}
+    .penpal-frame-v802 .penpal-header{flex:none;padding:6px 12px 9px!important;background:#23406b!important;color:#eef3f6!important;border:0!important;position:relative;line-height:1.35!important}
+    .penpal-frame-v802 .penpal-header:after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:repeating-linear-gradient(135deg,#23406b 0 7px,#eef3f6 7px 12px,#b3362f 12px 19px,#eef3f6 19px 24px);pointer-events:none}
+    .penpal-frame-v802 .penpal-brand{display:flex!important;align-items:center;gap:8px;font-size:14px!important;letter-spacing:.04em;white-space:nowrap;margin-bottom:3px}
+    #amako-ch02-letter.penpal-frame-v802[data-penpal-side="left"]{left:3%!important;right:auto!important}
+    .penpal-frame-v802 .penpal-brand img{width:24px;height:24px;flex:none}
+    .penpal-frame-v802 .penpal-identity{display:flex!important;align-items:center;gap:8px;min-width:0}
+    .penpal-frame-v802 .penpal-titlegroup{display:block!important;flex:1;min-width:0}
+    .penpal-frame-v802 .penpal-avatar{width:36px;height:36px;flex:none;border-radius:50%;object-fit:contain}
+    #amako-ch02-ui .penpal-frame-v802 .penpal-back,#amako-web-controls.penpal-frame-v802 .penpal-back{display:grid;place-items:center;width:48px;min-width:48px;min-height:48px;height:48px;padding:0;border:0;background:transparent!important;color:#eef3f6!important;font-size:32px!important;line-height:1}
+    #amako-ch02-letter.penpal-frame-v802 h2,#amako-web-controls.penpal-frame-v802 h2{font-size:18px!important;line-height:1.4!important;margin:0!important;color:#eef3f6!important}
+    #amako-ch02-letter.penpal-frame-v802 #amako-ch02-letter-status,#amako-web-controls.penpal-frame-v802 .amako-mail-status,#amako-web-controls.penpal-frame-v802 .amako-mail-route{font-size:13px!important;line-height:1.4;color:#d4e2ec!important;white-space:normal}
+    #amako-web-controls.penpal-frame-v802 .penpal-titlegroup>div{font-size:13px!important;line-height:1.4!important;white-space:normal!important}
+    #amako-web-controls.penpal-frame-v802 #amako-mail-header>div:not(.penpal-brand):not(.penpal-identity){display:none!important}
+    #amako-ch02-letter.penpal-frame-v802 #amako-ch02-letter-reading,#amako-web-controls.penpal-frame-v802 #amako-web-reading{background:#e9f0f4!important;color:#1b2838!important;padding:12px 18px!important;min-height:0!important;margin:0!important;scrollbar-color:#a5b9c9 #e9f0f4}
+    #amako-ch02-letter.penpal-frame-v802 footer,#amako-ch02-letter.penpal-frame-v802 #amako-ch02-confirm{padding:6px 12px;background:#e9f0f4}
+    #amako-ch02-letter.penpal-frame-v802 footer{grid-template-columns:1fr}
+    #amako-ch02-letter.penpal-frame-v802 #amako-ch02-letter-collapse,#amako-web-controls.penpal-frame-v802 [data-action=back],#amako-web-controls.penpal-frame-v802 [data-action=mailbox]{display:none!important}
+    #amako-web-controls.penpal-frame-v802 #amako-continuous-actions{grid-column:1/-1!important;padding:6px 12px!important}
+    #amako-ch02-letter.penpal-frame-v802 #amako-ch02-letter-finish,#amako-ch02-letter.penpal-frame-v802 #amako-ch02-confirm-send,#amako-web-controls.penpal-frame-v802 #amako-continuous-finish,#amako-web-controls.penpal-frame-v802 #amako-continuous-send{background:#23406b!important;border-color:#23406b!important;color:#fff!important}
+    #amako-ch02-letter.penpal-frame-v802[data-penpal-readonly="true"] #amako-ch02-letter-finish,#amako-web-controls.penpal-frame-v802[data-penpal-readonly="true"] #amako-continuous-finish{display:none!important}
+    #amako-ch02-letter.penpal-frame-v802[data-penpal-readonly="true"] footer,#amako-web-controls.penpal-frame-v802[data-penpal-readonly="true"] #amako-continuous-actions{padding:0!important}
+    `;
+    const brand=el('div','penpal-brand'),logo=el('img','penpal-logo');logo.src=media.logo;logo.alt='';const label=el('span','penpal-name');label.textContent='來自遠方';brand.append(logo,label);
+    const row=el('div','penpal-identity'),back=el('button','penpal-back'),identity=el('div','penpal-titlegroup'),avatar=el('img','penpal-avatar');back.type='button';back.textContent='‹';avatar.alt='';identity.append(title);if(status)identity.append(status);row.append(back,identity,avatar);header.append(brand,row);header.classList.add('penpal-header');frame.append(style);
+    const click=event=>{event.stopPropagation();if(!disposed&&!back.disabled&&model.back?.isConnected)model.back.click();};back.addEventListener('click',click);
+    const key=event=>{if([' ','Enter'].includes(event.key))event.stopPropagation();};back.addEventListener('keydown',key);
+    function update(next){if(disposed)return;model=next;frame.classList.toggle('penpal-frame-v802',next.active===true);frame.dataset.penpalReadonly=String(next.readOnly===true);avatar.src=next.senderKind==='incoming'?media.penpal:media.self;back.disabled=!next.back||next.back.disabled||next.confirming===true;back.setAttribute('aria-label',next.backLabel||'返回');}
+    function dispose(){if(disposed)return;disposed=true;back.removeEventListener('click',click);back.removeEventListener('keydown',key);for(const child of originalChildren)header.append(child);brand.remove();row.remove();style.remove();header.classList.remove('penpal-header');if(!oldClass)frame.classList.remove('penpal-frame-v802');delete frame.dataset.penpalReadonly;}
+    return {update,dispose};
+  }
+  window.AmakoPenpalFrameV802={attach};
+})();
+</script><script id="amako-mobile-fullscreen-bootstrap">// Browser launch only. No game progress, storage keys or scene ownership.
+(() => {
+  'use strict';
+  if (window.amakoMobileFullscreenV795) return;
+  window.amakoMobileFullscreenV795 = true;
+  function install() {
+    const mobile = navigator.maxTouchPoints > 0 && (matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent));
+    if (!mobile) return;
+    const html = document.documentElement;
+    const fullElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+    const fullRequest = () => html.requestFullscreen || html.webkitRequestFullscreen;
+    const css = document.createElement('style');
+    css.textContent = `
+#amako-mobile-launch,#amako-fullscreen-retry,#amako-orientation-status{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;box-sizing:border-box;color:#edf0ec}
+#amako-mobile-launch{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:rgba(19,26,32,.94);padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));overflow:auto;touch-action:auto}
+#amako-mobile-launch[hidden],#amako-fullscreen-retry[hidden],#amako-orientation-status[hidden]{display:none!important}
+#amako-mobile-launch section{width:min(100%,360px);text-align:center;margin:auto}
+#amako-mobile-launch h1{font-size:36px;letter-spacing:.22em;font-weight:400;margin:0 0 18px}
+#amako-mobile-launch p{font-size:16px;line-height:1.6;color:#ccd5d7;margin:0 0 22px}
+#amako-mobile-launch button,#amako-fullscreen-retry,#amako-orientation-status button{border:1px solid #8ca7b6;border-radius:5px;min-height:48px;font:inherit;cursor:pointer;touch-action:manipulation}
+#amako-mobile-launch button{display:block;width:100%;padding:12px 16px;background:#edf0ec;color:#253844;font-size:18px}
+#amako-mobile-launch #amako-windowed-start{margin-top:10px;background:transparent;color:#edf0ec}
+#amako-mobile-launch button:focus-visible,#amako-fullscreen-retry:focus-visible,#amako-orientation-status button:focus-visible{outline:3px solid #e1ad2f;outline-offset:3px}
+#amako-fullscreen-retry{position:fixed;z-index:2147483590;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));padding:8px 12px;background:#253844ed;color:#edf0ec;font-size:14px}
+#amako-orientation-status{position:fixed;z-index:2147483601;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(380px,calc(100% - 32px));display:flex;gap:12px;align-items:center;padding:8px 12px;background:#253844f5;border-radius:6px;font-size:14px;line-height:1.5;touch-action:auto}
+#amako-orientation-status button{flex:none;min-width:48px;background:transparent;color:inherit}
+@media(max-height:380px){#amako-mobile-launch{padding:12px 20px}#amako-mobile-launch h1{font-size:26px;margin-bottom:8px}#amako-mobile-launch p{margin-bottom:12px}#amako-mobile-launch button{padding:8px 12px}}
+`;
+    document.head.append(css);
+    const gate = document.createElement('div');
+    gate.id = 'amako-mobile-launch';gate.setAttribute('role','dialog');gate.setAttribute('aria-modal','true');gate.setAttribute('aria-labelledby','amako-mobile-launch-title');
+    gate.innerHTML = '<section><h1 id="amako-mobile-launch-title">雨子</h1><p>以全螢幕橫向遊玩，閱讀會更舒適。</p><button type="button" id="amako-enter-fullscreen">全螢幕開始</button><button type="button" id="amako-windowed-start">直接開始</button></section>';
+    const retry = document.createElement('button');retry.id='amako-fullscreen-retry';retry.type='button';retry.textContent='全螢幕';retry.hidden=true;retry.setAttribute('aria-label','重新進入全螢幕');
+    const status = document.createElement('div');status.id='amako-orientation-status';status.hidden=true;
+    const statusText = document.createElement('span');statusText.setAttribute('role','status');statusText.setAttribute('aria-live','polite');
+    const close = document.createElement('button');close.type='button';close.textContent='關閉';close.setAttribute('aria-label','關閉螢幕方向提示');status.append(statusText,close);
+    // The game rotates BODY as a compatibility fallback. Browser chrome controls
+    // are siblings of BODY so the launch dialog remains upright in portrait.
+    html.append(gate,retry,status);
+    const previousInert=document.body.inert;document.body.inert=true;
+    const start=gate.querySelector('#amako-enter-fullscreen'),windowed=gate.querySelector('#amako-windowed-start');
+    let entered=false,busy=false,epoch=0,noticeTimer=0;
+    const bounded=promise=>new Promise((resolve,reject)=>{const id=setTimeout(()=>reject(new Error('timeout')),4000);Promise.resolve(promise).then(v=>{clearTimeout(id);resolve(v);},e=>{clearTimeout(id);reject(e);});});
+    function notify(text){clearTimeout(noticeTimer);statusText.textContent=text;status.hidden=false;noticeTimer=setTimeout(()=>{status.hidden=true;},4500);}
+    close.onclick=()=>{clearTimeout(noticeTimer);status.hidden=true;};
+    function showGame(){entered=true;gate.hidden=true;document.body.inert=previousInert;retry.hidden=!!fullElement()||typeof fullRequest()!=='function';window.amakoFitViewport?.();}
+    function changed(){
+      retry.hidden=!entered||!!fullElement()||typeof fullRequest()!=='function';
+      if(entered&&!fullElement()){epoch++;busy=false;retry.disabled=false;html.dataset.mobileFullscreen='windowed';}
+      window.amakoFitViewport?.();
+    }
+    async function launch(){
+      if(busy)return;
+      busy=true;retry.disabled=true;const run=++epoch;showGame();status.hidden=true;
+      try{
+        if(!fullElement()){
+          const request=fullRequest();if(typeof request!=='function'){html.dataset.mobileFullscreen='unsupported';notify('此瀏覽器不支援全螢幕，可直接遊玩。');return;}
+          // Invoke synchronously in this trusted click; await only afterwards.
+          await bounded(request.call(html));
+        }
+        if(run!==epoch||!fullElement())return;
+        html.dataset.mobileFullscreen='active';
+        try{
+          if(typeof screen.orientation?.lock!=='function')throw new Error('unsupported');
+          await bounded(screen.orientation.lock('landscape'));
+          if(run===epoch&&fullElement())html.dataset.mobileOrientation='locked';
+        }catch(_){
+          if(run===epoch&&fullElement()){html.dataset.mobileOrientation='fallback';notify('無法自動切換方向時，請將手機橫放。');}
+        }
+      }catch(_){
+        if(run===epoch){html.dataset.mobileFullscreen='windowed';notify('未能開啟全螢幕，仍可直接遊玩。');}
+      }finally{
+        if(run===epoch){busy=false;retry.disabled=false;retry.hidden=!!fullElement()||typeof fullRequest()!=='function';}
+        window.amakoFitViewport?.();
+      }
+    }
+    start.onclick=launch;retry.onclick=launch;
+    windowed.onclick=()=>{showGame();html.dataset.mobileFullscreen=fullElement()?'active':'windowed';};
+    gate.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();windowed.click();}if(e.key==='Tab'){const first=e.shiftKey?start:windowed,last=e.shiftKey?windowed:start;if(document.activeElement===first){e.preventDefault();last.focus();}}});
+    document.addEventListener('fullscreenchange',changed);document.addEventListener('webkitfullscreenchange',changed);
+    requestAnimationFrame(()=>start.focus({preventScroll:true}));
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+})();
+</script></head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":100881900,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const amakoBrowserShellTitle = document.title;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			document.title = amakoBrowserShellTitle;
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+
