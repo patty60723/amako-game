@@ -1,0 +1,2 @@
+# Preserve the tested, mixed-newline generated page byte for byte.
+candidate-review-v828/index.html -text

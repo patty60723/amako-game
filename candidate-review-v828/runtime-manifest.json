@@ -1,5 +1,5 @@
 {
-  "version": "v816",
+  "version": "v828",
   "status": "Development candidate; creator experience review open",
   "files": [
     {
@@ -14,8 +14,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 33915,
-      "sha256": "bfcfba614d12a401b8aabc38adca1c7332c8fd3356ea3b21b73f87c8e4f32a4a"
+      "bytes": 44834,
+      "sha256": "a1b389a258c80a0b7c1e8f199f4d0becdba74a5ebeffef87dc7058c6e55b053e"
     },
     {
       "path": "index.js",
@@ -24,8 +24,8 @@
     },
     {
       "path": "index.pck",
-      "bytes": 94919968,
-      "sha256": "55dc6dd8f105d6f6a1f2244f50add87b52205fde5e1d8a36eb866a74160e7a7c"
+      "bytes": 98291376,
+      "sha256": "649d2c7ecf025afdca397b7e5d61adc97e8fc89fade98fc3c7d6fa0d0f6abd99"
     },
     {
       "path": "index.png",
