@@ -1,7 +1,6 @@
 {
   "version": "v998",
-  "status": "Development candidate; Creator story/art experience review open",
-  "boot_revision": "v949",
+  "status": "Redirect to latest development candidate; original998 engine/media retained",
   "files": [
     {
       "path": "index.audio.position.worklet.js",
@@ -15,8 +14,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 63958,
-      "sha256": "404794d5eb08e8f22186811d367233b29ad4f10a42a9f2f8f4816e77c8c725b5"
+      "bytes": 207,
+      "sha256": "e17f564fd05a3c1178a93e3218296443015ed57a821d629e756f310b8ab85f27"
     },
     {
       "path": "index.js",
@@ -94,5 +93,7 @@
       "sha256": "b53f2fee69df63d534916db7ce0fdf13b915363ab734c40573f9f7330491483d"
     }
   ],
-  "scope": "Integrated feedback follow-up: upright cups; faster scrollbar-free cinema credits; full C3 Search entry; context-correct referrals; authored Teacher motive and ordinary post-detail comments; continuous Teacher visit and larger final thanks with song link; optional book photo with genuine completed-story replay eligibility; title-only confirmed local progress reset. Original source fingerprints and completed progress preserved."
+  "scope": "Integrated feedback follow-up: upright cups; faster scrollbar-free cinema credits; full C3 Search entry; context-correct referrals; authored Teacher motive and ordinary post-detail comments; continuous Teacher visit and larger final thanks with song link; optional book photo with genuine completed-story replay eligibility; title-only confirmed local progress reset. Original source fingerprints and completed progress preserved.",
+  "redirect_to": "../candidate-review-v1003/index.html",
+  "archived_boot_revision": "v949"
 }
