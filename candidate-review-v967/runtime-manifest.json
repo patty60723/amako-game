@@ -1,7 +1,6 @@
 {
   "version": "v967",
-  "status": "Development candidate; Creator story/art experience review open",
-  "boot_revision": "v949",
+  "status": "Redirect to latest development candidate; original967 engine/media retained",
   "files": [
     {
       "path": "index.audio.position.worklet.js",
@@ -15,8 +14,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 63958,
-      "sha256": "99a1a317db514e11edbc0a9bb75395a605d8b1ec3cc1e75c1afa14490612f31d"
+      "bytes": 205,
+      "sha256": "9841f3ecce5bbd22ff18f565cd64770a57685cda58029864f03b6f23ae78d141"
     },
     {
       "path": "index.js",
@@ -89,5 +88,7 @@
       "sha256": "b53f2fee69df63d534916db7ce0fdf13b915363ab734c40573f9f7330491483d"
     }
   ],
-  "scope": "Teacher inquiry Candidate post; noneditable selection; stopped rain/closed umbrella/home; topic fades/gestures/time; cinema credits with exact supplied text. Original source fingerprints and completed progress preserved."
+  "scope": "Teacher inquiry Candidate post; noneditable selection; stopped rain/closed umbrella/home; topic fades/gestures/time; cinema credits with exact supplied text. Original source fingerprints and completed progress preserved.",
+  "redirect_to": "../candidate-review-v998/index.html",
+  "archived_boot_revision": "v949"
 }
