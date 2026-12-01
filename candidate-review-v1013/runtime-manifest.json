@@ -1,0 +1,98 @@
+{
+  "version": "v1013",
+  "status": "Development candidate; Creator story/art experience review open",
+  "boot_revision": "v949",
+  "files": [
+    {
+      "path": "index.audio.position.worklet.js",
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    {
+      "path": "index.audio.worklet.js",
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    {
+      "path": "index.html",
+      "bytes": 63958,
+      "sha256": "1d8ef46cd1964d39f49442a094bb910c094483b6dd2c0a93a8cd83cfd15d36cd"
+    },
+    {
+      "path": "index.js",
+      "bytes": 279815,
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
+    },
+    {
+      "path": "index.pck",
+      "bytes": 104517228,
+      "sha256": "729afa2acf26ceb784d01f445da6b6ff913faba1f72fb820d0d345c875eee104"
+    },
+    {
+      "path": "index.png",
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    {
+      "path": "index.wasm",
+      "bytes": 39514754,
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+    },
+    {
+      "path": "OFL-NotoSansJP.txt",
+      "bytes": 4388,
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+    },
+    {
+      "path": "OFL-NotoSansTC.txt",
+      "bytes": 4388,
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+    },
+    {
+      "path": "media/bag-watercolor-v01.png",
+      "bytes": 1365916,
+      "sha256": "b4957830e9e7458ce4b523c55262cfbce0f5bbdee9c131960a7d1f5df5d611eb"
+    },
+    {
+      "path": "media/bookshelf-photo-v985.jpg",
+      "bytes": 463999,
+      "sha256": "7d1d7289ba62d912ce07b63c1e5ea633d9c9132657c3b0e56c62f17353353f8e"
+    },
+    {
+      "path": "media/connect-preview-jp-v866.ttf",
+      "bytes": 5396,
+      "sha256": "3672ddabdd9c336f4f81bcef4a7a56294203250640103d512c0be832df5a5fad"
+    },
+    {
+      "path": "media/connect-preview-v866.ttf",
+      "bytes": 681752,
+      "sha256": "29de2914be9946225fc48aaa8bd4de91b3d7c7ffb91a1e00bb2553e9c92c3333"
+    },
+    {
+      "path": "media/hero-umbrella-inventory-v01.png",
+      "bytes": 773400,
+      "sha256": "23b4f1a087548d158d62222e05143404713fde0ff593b0bcda268016e1cdfb53"
+    },
+    {
+      "path": "media/NotoSansTC-Regular.ttf",
+      "bytes": 11941968,
+      "sha256": "864727d210d54f2537bbe23b3a839436c3992af72de9322af5270897246bd44f"
+    },
+    {
+      "path": "media/reply-side-cg-v01.png",
+      "bytes": 2541268,
+      "sha256": "75ec55f17e444fc2b66ec51c822af343ef2522d427d1433e7f259243b1992df4"
+    },
+    {
+      "path": "media/settings-watercolor-v02.png",
+      "bytes": 1563172,
+      "sha256": "eda336a27db6e0031dcbc2da9d17b8572f1ac66efdbfc0585fdc7cc090b3f881"
+    },
+    {
+      "path": "media/title-scene-v01.png",
+      "bytes": 2870881,
+      "sha256": "b53f2fee69df63d534916db7ce0fdf13b915363ab734c40573f9f7330491483d"
+    }
+  ],
+  "scope": "Connect comment replies grouped beneath their actual parent with readable nested indentation. Teacher contact details are delivered through a private alumni message in the full Connect inbox, preserving original reading and phone progression. Existing comment identities and progress are preserved."
+}

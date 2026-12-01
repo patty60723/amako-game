@@ -1,7 +1,6 @@
 {
   "version": "v1011",
-  "status": "Development candidate; Creator story/art experience review open",
-  "boot_revision": "v949",
+  "status": "Redirect to latest development candidate; original1011 engine/media retained",
   "files": [
     {
       "path": "index.audio.position.worklet.js",
@@ -15,8 +14,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 63958,
-      "sha256": "1d8ef46cd1964d39f49442a094bb910c094483b6dd2c0a93a8cd83cfd15d36cd"
+      "bytes": 207,
+      "sha256": "735df64d0165f9b4b5ab80e10470fddc62e5d5063f2ab5dcddbf3b271fbfd682"
     },
     {
       "path": "index.js",
@@ -94,5 +93,7 @@
       "sha256": "b53f2fee69df63d534916db7ce0fdf13b915363ab734c40573f9f7330491483d"
     }
   ],
-  "scope": "Connect comment replies grouped beneath their actual parent with readable nested indentation. Teacher contact details are delivered through a private alumni message in the full Connect inbox, preserving original reading and phone progression. Existing comment identities and progress are preserved."
+  "scope": "Connect comment replies grouped beneath their actual parent with readable nested indentation. Teacher contact details are delivered through a private alumni message in the full Connect inbox, preserving original reading and phone progression. Existing comment identities and progress are preserved.",
+  "redirect_to": "../candidate-review-v1013/index.html",
+  "archived_boot_revision": "v949"
 }
