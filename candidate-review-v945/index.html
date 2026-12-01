@@ -162,10 +162,11 @@ body {
 [data-boot-skin="v919"] .ab919-roman{display:block;margin:22px 0 0 .36em;font:12px Georgia,serif;letter-spacing:.36em;color:#49616e}
 [data-boot-skin="v919"] .ab919-rain{position:absolute;inset:0;opacity:.45;overflow:hidden}
 [data-boot-skin="v919"] .ab919-rain i{position:absolute;width:1px;height:clamp(16px,3vw,38px);background:#627f8a;opacity:0;animation:ab919-fall 2.6s linear infinite;transform:rotate(9deg)}
-[data-boot-skin="v919"] .ab919-water{position:absolute;top:73%;left:50%;width:clamp(90px,24vw,260px);height:clamp(18px,6vw,72px);transform:translate(-50%,-50%)}
-[data-boot-skin="v919"] .ab919-water i{position:absolute;inset:0;border:1px solid #627f8a;border-radius:50%;transform:scale(.15);opacity:0;animation:ab919-ripple 4.2s ease-out infinite}
-[data-boot-skin="v919"] .ab919-water i:nth-child(2){animation-delay:1.4s}
-[data-boot-skin="v919"] .ab919-water i:nth-child(3){animation-delay:2.8s}
+[data-boot-skin="v919"] .ab919-water{position:absolute;top:73%;left:50%;width:clamp(124px,28vw,290px);height:clamp(28px,7.2vw,80px);transform:translate(-50%,-50%)}
+[data-boot-skin="v919"] .ab919-water i{position:absolute;inset:0;border:2px solid #496875;border-radius:50%;transform:scale(.18);opacity:0;animation:ab919-ripple 4.2s ease-out infinite}
+[data-boot-skin="v919"] .ab919-water i:after{content:'';position:absolute;inset:6px 9px;border:1px solid #627f8a;border-radius:50%;pointer-events:none}
+[data-boot-skin="v919"] .ab919-water i:nth-child(2){animation-delay:-1.4s}
+[data-boot-skin="v919"] .ab919-water i:nth-child(3){animation-delay:-2.8s}
 [data-boot-skin="v919"] .ab919-copy{position:absolute;bottom:calc(7% + 12px);left:50%;transform:translateX(-50%);width:clamp(160px,24%,260px);display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.1em;color:#49616e}
 [data-boot-skin="v919"] .ab919-percent{font-variant-numeric:tabular-nums;letter-spacing:0}
 [data-boot-skin="v919"] #status-progress{position:absolute!important;inset:auto!important;bottom:7%!important;left:50%!important;transform:translateX(-50%);width:clamp(160px,24%,260px)!important;height:2px!important;margin:0!important;border:0;appearance:none;background:#8ca7b644;color:#49616e}
@@ -182,16 +183,24 @@ body {
 [data-boot-skin="v919"][data-boot-handoff="error"] .ab919-roman,[data-boot-skin="v919"][data-boot-handoff="error"] .ab919-water,[data-boot-skin="v919"][data-boot-handoff="error"] #status-progress{display:none!important}
 @keyframes ab919-title{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 @keyframes ab919-fall{0%{translate:0 -40px;opacity:0}15%{opacity:.55}70%{opacity:.3}100%{translate:-30px 100vh;opacity:0}}
-@keyframes ab919-ripple{0%{transform:scale(.08);opacity:0}12%{opacity:.46}100%{transform:scale(1.15);opacity:0}}
-@media(max-height:420px){[data-boot-skin="v919"] .ab919-title{font-size:42px}[data-boot-skin="v919"] .ab919-roman{margin-top:10px;font-size:10px}[data-boot-skin="v919"] .ab919-water{width:130px;height:24px;top:72%}}
+@keyframes ab919-ripple{0%{transform:scale(.18);opacity:.12}12%{opacity:.78}45%{opacity:.65}75%{opacity:.3}100%{transform:scale(1.2);opacity:0}}
+@media(max-height:420px){[data-boot-skin="v919"] .ab919-title{font-size:42px}[data-boot-skin="v919"] .ab919-roman{margin-top:10px;font-size:10px}[data-boot-skin="v919"] .ab919-water{width:160px;height:34px;top:72%}}
 @media(prefers-reduced-motion:reduce){[data-boot-skin="v919"] *{animation:none!important;transition:none!important}[data-boot-skin="v919"] .ab919-water i:first-child{transform:scale(.7);opacity:.25}}
 `;
   function create(options = {}) {
     const overlay = options.overlay || document.getElementById('status');
     if (!overlay) throw new Error('Boot handoff requires the existing loader');
-    const timeoutMs = options.timeoutMs ?? 45000;
+    const timeoutMs = options.timeoutMs ?? 90000;
     let engine = false, projection = null, completed = false, disposed = false;
     let generation = 0, timer = 0, running = false, failed = false, observer;
+    let stage = 'download', failureReason = null, downloadedBytes = 0;
+    function armWatchdog() {
+      clearTimeout(timer);
+      if (disposed || completed || failed || document.hidden) return;
+      timer = setTimeout(() => fail(stage === 'download' ? 'download-stalled' : 'startup-readiness-timeout'), timeoutMs);
+    }
+    function visibilityChanged() { armWatchdog(); }
+    document.addEventListener('visibilitychange', visibilityChanged);
     const oldStyle = overlay.getAttribute('style');
     const oldParent = overlay.parentNode, oldNext = overlay.nextSibling;
     // A rotated body is a stacking context. Its children cannot cover the
@@ -221,6 +230,10 @@ body {
     const oldLabel=progress?.getAttribute('aria-labelledby');progress?.setAttribute('aria-labelledby',label.id);
     function syncProgress() {
       const known=!engine&&progress?.hasAttribute('value')&&progress.hasAttribute('max')&&Number(progress.max)>0;
+      if (known && Number.isFinite(Number(progress.value)) && Number(progress.value) > downloadedBytes) {
+        downloadedBytes = Number(progress.value);
+        armWatchdog();
+      }
       const next=known?Math.floor(Math.max(0,Math.min(1,progress.value/progress.max))*100)+'%':'';
       if(percent.textContent!==next)percent.textContent=next;
       const text=engine?'正在準備標題畫面':'正在載入';if(label.textContent!==text)label.textContent=text;
@@ -243,12 +256,13 @@ body {
       event.preventDefault(); event.stopImmediatePropagation();
     };
     document.addEventListener('keydown', blockKeys, true);
-    function cleanup() { clearTimeout(timer); observer?.disconnect(); document.removeEventListener('keydown', blockKeys, true); }
+    function cleanup() { clearTimeout(timer); observer?.disconnect(); document.removeEventListener('keydown', blockKeys, true); document.removeEventListener('visibilitychange', visibilityChanged); }
     function fail(reason) {
       if (disposed || completed || failed) return;
-      failed = true; invalidate(); clearTimeout(timer); observer?.disconnect();
+      failed = true; failureReason = reason; invalidate(); clearTimeout(timer); observer?.disconnect();
+      document.removeEventListener('visibilitychange', visibilityChanged);
       overlay.dataset.bootHandoff = 'error'; notice.hidden = false;
-      message.textContent = reason==='engine-load'?'遊戲載入失敗，請重試。':'畫面素材載入失敗，請重試。';
+      message.textContent = reason === 'download-stalled' ? '下載暫時沒有進展，請重試。' : reason === 'startup-readiness-timeout' ? '遊戲準備時間過長，請重試。' : reason === 'engine-load' ? '遊戲載入失敗，請重試。' : '畫面素材載入失敗，請重試。';
       retryButton.focus();
       options.onError?.(reason);
     }
@@ -299,7 +313,7 @@ body {
     }
     observer = new MutationObserver(() => { syncProgress(); pump(); });
     observer.observe(document.documentElement, {childList:true, subtree:true, attributes:true, attributeFilter:['hidden','class','src','value','max']});
-    timer = setTimeout(() => fail('startup-readiness-timeout'), timeoutMs);
+    armWatchdog();
     function retry() {
       if (disposed || completed) return;
       // Retrying reloads the startup resources and owner probe; it never unmasks an unready title.
@@ -307,7 +321,7 @@ body {
     }
     retryButton.addEventListener('click', retry);
     return Object.freeze({
-      engineReady() { if (!disposed && !completed) { engine = true; syncProgress(); pump(); } },
+      engineReady() { if (!disposed && !completed && !failed) { if (!engine) { engine = true; stage = 'title'; armWatchdog(); } syncProgress(); pump(); } },
       project(next = {}) {
         if (disposed || completed) return;
         const normalized = {open:next.open === true, context:next.context, ready:next.ready === true};
@@ -316,6 +330,7 @@ body {
       },
       retry,
       state() { return disposed ? 'disposed' : completed ? 'ready' : failed ? 'error' : 'waiting'; },
+      diagnostics() { return Object.freeze({stage, reason:failureReason, downloadedBytes}); },
       dispose() {
         if (disposed) return; disposed = true; invalidate(); cleanup();
         retryButton.removeEventListener('click', retry); notice.remove();

@@ -14,8 +14,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 62702,
-      "sha256": "d752b090a18ba22b16051f4232cb48a52240c680a627d25c0d402d9a23d00e2b"
+      "bytes": 63958,
+      "sha256": "0e838fceef6652dde23e15a1222a15260563c682003bccdae8a7ffdae8d899cf"
     },
     {
       "path": "index.js",
@@ -87,5 +87,15 @@
       "bytes": 2870881,
       "sha256": "b53f2fee69df63d534916db7ce0fdf13b915363ab734c40573f9f7330491483d"
     }
-  ]
+  ],
+  "boot_revision": "v949",
+  "derivation": {
+    "base_game": "v945",
+    "changed_runtime_paths": [
+      "index.html"
+    ],
+    "canonical_boot_sha256": "78f892e6b6a1ea8a19f459c92a3f9b9e99601ee32b96d36ef2c57a1c495a37a4",
+    "entry_query": "?boot=v949",
+    "scope": "Boot-only HTML repair. All sixteen engine/PCK/WASM/media URLs and bytes remain945 for cache reuse; no story/save/engine change."
+  }
 }
