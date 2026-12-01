@@ -1,7 +1,6 @@
 {
   "version": "v1003",
-  "status": "Development candidate; Creator story/art experience review open",
-  "boot_revision": "v949",
+  "status": "Redirect to latest development candidate; original1003 engine/media retained",
   "files": [
     {
       "path": "index.audio.position.worklet.js",
@@ -15,8 +14,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 63958,
-      "sha256": "ed6d525dda0ea32206ead7c0186aa76e8c7a09356062800c7926304c0612dc30"
+      "bytes": 207,
+      "sha256": "9b7c4879f9c2448a1562109b0ad4b1e0142cb70db6b6988436a2d707fc340c37"
     },
     {
       "path": "index.js",
@@ -94,5 +93,7 @@
       "sha256": "b53f2fee69df63d534916db7ce0fdf13b915363ab734c40573f9f7330491483d"
     }
   ],
-  "scope": "Book feedback follow-up: brighter whole-spine pulse at unchanged frequency; manual protagonist reaction before the first photo fall; photo hides with the held book and remains available when that book is picked up again. Existing discovery and genuine completed-story replay eligibility preserved."
+  "scope": "Book feedback follow-up: brighter whole-spine pulse at unchanged frequency; manual protagonist reaction before the first photo fall; photo hides with the held book and remains available when that book is picked up again. Existing discovery and genuine completed-story replay eligibility preserved.",
+  "redirect_to": "../candidate-review-v1011/index.html",
+  "archived_boot_revision": "v949"
 }
