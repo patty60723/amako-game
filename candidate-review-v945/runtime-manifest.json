@@ -1,6 +1,6 @@
 {
   "version": "v945",
-  "status": "Development candidate; creator experience review open",
+  "status": "Redirect to latest development candidate; original945 engine/media retained",
   "files": [
     {
       "path": "index.audio.position.worklet.js",
@@ -14,8 +14,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 63958,
-      "sha256": "0e838fceef6652dde23e15a1222a15260563c682003bccdae8a7ffdae8d899cf"
+      "bytes": 205,
+      "sha256": "a3685b7595d463822ca6fef5670c1eb171193d184bad7f4f3d418b3ae99f15e4"
     },
     {
       "path": "index.js",
@@ -88,8 +88,9 @@
       "sha256": "b53f2fee69df63d534916db7ce0fdf13b915363ab734c40573f9f7330491483d"
     }
   ],
-  "boot_revision": "v949",
-  "derivation": {
+  "redirect_to": "../candidate-review-v967/index.html",
+  "archived_boot_revision": "v949",
+  "archived_derivation": {
     "base_game": "v945",
     "changed_runtime_paths": [
       "index.html"
