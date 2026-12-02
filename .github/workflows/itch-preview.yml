@@ -6,6 +6,11 @@ on:
         description: Explicit Creator approval of full-four-chapter formal release
         required: true
         type: string
+      immediate:
+        description: Creator explicitly requested immediate upload
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 concurrency:
@@ -31,13 +36,13 @@ jobs:
           from pathlib import Path, PurePosixPath
           import hashlib,json,subprocess
           sha=lambda b:hashlib.sha256(b).hexdigest()
-          assert subprocess.check_output(['git','rev-parse','HEAD^']).decode().strip()=='729093e21734fdb817430917f0e411bca91f04c0'
+          assert subprocess.check_output(['git','rev-parse','HEAD^']).decode().strip()=='476aef99d88966b6de697fd9dd0d274abe494f28'
           raw=Path('formal-release-v1048.json').read_bytes()
-          assert sha(raw)=='c23a324229801c032b25e17cd6edfcf34d96e56628507ef3447ff1fa5bde8cfe'
+          assert sha(raw)=='7707d7d48497d8d484b907f61603a2b364597c144a78ceb87f68099c2a32a595'
           m=json.loads(raw)
           assert m['schema']=='amako.formal-full4/v1048' and m['game_version']=='v1046'
           assert m['approval_token']=='APPROVE-FULL4-V1046-FORMAL-ITCH-V1048' and m['target']=='patty60723/amako-private-demo:html5'
-          assert m['previous_runtime_commit']=='729093e21734fdb817430917f0e411bca91f04c0' and len(m['files'])==21
+          assert m['previous_runtime_commit']=='476aef99d88966b6de697fd9dd0d274abe494f28' and len(m['files'])==21
           dest=Path('_site');assert not dest.exists();dest.mkdir()
           names=set();total=0
           for row in m['files']:
@@ -54,7 +59,7 @@ jobs:
           assert {p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file()}==names
           for row in m['files']:
               data=(dest/row['path']).read_bytes();assert len(data)==row['bytes'] and sha(data)==row['sha256']
-          print(json.dumps({'files':len(names),'bytes':total,'manifest_sha256':'c23a324229801c032b25e17cd6edfcf34d96e56628507ef3447ff1fa5bde8cfe'}))
+          print(json.dumps({'files':len(names),'bytes':total,'manifest_sha256':'7707d7d48497d8d484b907f61603a2b364597c144a78ceb87f68099c2a32a595'}))
       - name: Install checksum-pinned official uploader
         run: |
           curl --fail --location --proto '=https' --tlsv1.2 --retry 3 https://broth.itch.zone/butler/linux-amd64/15.32.0/archive/default -o "$RUNNER_TEMP/butler.zip"
@@ -63,6 +68,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/butler.zip" -d "$RUNNER_TEMP/butler"
           chmod +x "$RUNNER_TEMP/butler/butler"
       - name: Wait for approved Taiwan release time
+        if: inputs.immediate != true
         shell: python
         run: |
           import datetime,time,json

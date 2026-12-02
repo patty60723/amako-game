@@ -3,7 +3,7 @@
   "game_version": "v1046",
   "approval_token": "APPROVE-FULL4-V1046-FORMAL-ITCH-V1048",
   "target": "patty60723/amako-private-demo:html5",
-  "previous_runtime_commit": "729093e21734fdb817430917f0e411bca91f04c0",
+  "previous_runtime_commit": "476aef99d88966b6de697fd9dd0d274abe494f28",
   "source_artifacts_sha256": "0ec6ce022aeb28bd1e458e5770e699df6d1951561ea28b77f5de16da90ee5006",
   "files": [
     {
@@ -112,5 +112,6 @@
       "sha256": "391e75505fafdd4306145678840b58c937593db3f2ca39cb99dea58ac3e3e0cc"
     }
   ],
-  "scheduled_utc": "2026-12-02T12:00:00Z"
+  "scheduled_utc": "2026-12-02T12:00:00Z",
+  "creator_immediate_authorization": "那就直接上傳，只剩五分鐘，應該會超過？"
 }
