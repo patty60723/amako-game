@@ -1,6 +1,6 @@
 {
   "version": "v1027",
-  "status": "Development candidate; Creator story/art experience review open",
+  "status": "Redirect to approved-title revision v1035; original engine/media retained",
   "boot_revision": "v949",
   "files": [
     {
@@ -15,8 +15,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 63958,
-      "sha256": "c7405ba01b4277bf766e087ae48295a2baee0b9c0ba0ccb9d53f860f0de70565"
+      "bytes": 207,
+      "sha256": "051621113f0c598f96f045db690fac8296afc1fc083ef437a7925a8d22ee72b2"
     },
     {
       "path": "index.js",
@@ -101,5 +101,6 @@
   ],
   "scope": "External title memory finish only: slightly brighter and softer, short-bob tips lightly lifted by running; keep child identity and sidewalk direction. Original v1021 engine, gameplay, completion rules and other 18 runtime files unchanged.",
   "engine_version": "v1021",
-  "art_revision": "v1027"
+  "art_revision": "v1027",
+  "redirect_to": "../candidate-review-v1035/index.html"
 }
