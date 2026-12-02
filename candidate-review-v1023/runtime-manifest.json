@@ -1,6 +1,6 @@
 {
   "version": "v1023",
-  "status": "Development candidate; Creator story/art experience review open",
+  "status": "Redirect to external-title-hair revision v1025; original engine/media retained",
   "boot_revision": "v949",
   "files": [
     {
@@ -15,8 +15,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 63958,
-      "sha256": "c7405ba01b4277bf766e087ae48295a2baee0b9c0ba0ccb9d53f860f0de70565"
+      "bytes": 207,
+      "sha256": "a9f4f7fb37ccbca102b32c48739ad71664ecde9e66a876d83c6fb2a51a63ca70"
     },
     {
       "path": "index.js",
@@ -101,5 +101,6 @@
   ],
   "scope": "External title image only: children run rightward along the sidewalk, parallel to facades and curb. Original v1021 engine, gameplay, completion rules and other 18 runtime files unchanged.",
   "engine_version": "v1021",
-  "art_revision": "v1023"
+  "art_revision": "v1023",
+  "redirect_to": "../candidate-review-v1025/index.html"
 }
