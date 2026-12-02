@@ -1,2 +1,3 @@
 # Preserve the exact reviewed self-contained countdown entry, including the embedded OFL text.
 /index.html -text
+candidate-review-v1046/index.html -text

@@ -1,9 +1,9 @@
-name: Publish approved countdown only with v690 trial
+name: Publish explicitly approved full four-chapter v1046
 on:
   workflow_dispatch:
     inputs:
       approval:
-        description: Explicit approved countdown-only publication
+        description: Explicit Creator approval of full-four-chapter formal release
         required: true
         type: string
 permissions:
@@ -12,62 +12,49 @@ concurrency:
   group: amako-formal-release
   cancel-in-progress: false
 jobs:
-  countdown:
-    if: github.repository == 'patty60723/amako-game' && github.ref == 'refs/heads/web-preview' && inputs.approval == 'COUNTDOWN-ONLY-V690-20261202-2000-FIT1044'
+  approved-formal:
+    if: github.repository == 'patty60723/amako-game' && github.ref == 'refs/heads/web-preview' && inputs.approval == 'APPROVE-FULL4-V1046-FORMAL-ITCH-V1048'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - name: Check out approved formal assets only
+      - name: Check out only the prepared runtime
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           fetch-depth: 2
           filter: blob:none
           sparse-checkout: |
-            candidate-ch03-v364
-            candidate-review-v690
-            media
-      - name: Validate fixed countdown and exact approved v690 bundle
+            candidate-review-v1046
+      - name: Verify pinned manifest and copy finite exact runtime
         shell: python
         run: |
           from pathlib import Path, PurePosixPath
-          import hashlib,json,shutil,subprocess
-          sha=lambda data:hashlib.sha256(data).hexdigest()
-          assert subprocess.check_output(['git','rev-parse','HEAD^']).decode().strip()=='d5e376a7fca722f81327ac1814c0c1a67457b44c'
-          assert subprocess.check_output(['git','rev-parse','--abbrev-ref','HEAD']).decode().strip() in ['HEAD','web-preview']
-          raw=Path('countdown-release-v1044.json').read_bytes()
-          assert sha(raw)=='d43e07b4bfca6ec79ecad1f2cfe7f6bc62a71f196bfd874ac328c05ca756f2b9'
+          import hashlib,json,subprocess
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          assert subprocess.check_output(['git','rev-parse','HEAD^']).decode().strip()=='099207dcbacb408fcccaf43583921e4a7cc95840'
+          raw=Path('formal-release-v1048.json').read_bytes()
+          assert sha(raw)=='b8d613b901114676d15bf892765dec8eeee001a822787d7a9e7187d8dcf427e4'
           m=json.loads(raw)
-          assert m['schema']=='amako.countdown-only/v1044'
-          assert m['target']=='2026-12-02T20:00:00+08:00'
-          assert m['previous_runtime_commit']=='d5e376a7fca722f81327ac1814c0c1a67457b44c'
-          assert m['old_served_root_sha256']=='1e9a3ba97e8a2cfb7ae27a1e28612f36c8427ce7a8c712ab57cceeaea63cede5'
-          assert m['v690_pck_sha256']=='0fd8899ac2d4f1bb69c4086fc7d849182cfa328d77c0c8aef86519c62cf93011'
-          assert len(m['files'])==50
-          paths=set()
+          assert m['schema']=='amako.formal-full4/v1048' and m['game_version']=='v1046'
+          assert m['approval_token']=='APPROVE-FULL4-V1046-FORMAL-ITCH-V1048' and m['target']=='patty60723/amako-private-demo:html5'
+          assert m['previous_runtime_commit']=='099207dcbacb408fcccaf43583921e4a7cc95840' and len(m['files'])==21
+          dest=Path('_site');assert not dest.exists();dest.mkdir()
+          names=set();total=0
           for row in m['files']:
               name=row['path'];p=PurePosixPath(name)
               assert not p.is_absolute() and '..' not in p.parts and str(p)==name and '\\' not in name
-              assert name not in paths and not any(part.startswith('.') for part in p.parts if part!='.nojekyll')
-              assert p.parts[0] not in ['docs','source-text','assets','.github']
-              assert not any(part.startswith('candidate-') and part not in ['candidate-review-v690','candidate-ch03-v364'] for part in p.parts)
-              paths.add(name)
+              assert name not in names and (name=='index.html' or p.parts[0]=='candidate-review-v1046')
+              assert not any(part.startswith('.') for part in p.parts)
               src=Path(name)
               assert not any(Path(*src.parts[:i]).is_symlink() for i in range(1,len(src.parts)+1))
-              data=src.read_bytes()
-              assert len(data)==row['bytes'] and sha(data)==row['sha256'],name
-          assert sha(Path('demo-launch-v1043.html').read_bytes())=='1e9a3ba97e8a2cfb7ae27a1e28612f36c8427ce7a8c712ab57cceeaea63cede5'
-          assert sha(Path('candidate-review-v690/index.pck').read_bytes())=='0fd8899ac2d4f1bb69c4086fc7d849182cfa328d77c0c8aef86519c62cf93011'
-          assert json.loads(Path('preview-deployment.json').read_bytes())['review_prefix']=='candidate-review-v690'
-          dest=Path('_site');assert not dest.exists();dest.mkdir()
+              data=src.read_bytes();assert len(data)==row['bytes'] and sha(data)==row['sha256'],name
+              names.add(name);total+=len(data)
+              out=dest/name;out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(data)
+          assert total<1000000000
+          assert {p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file()}==names
           for row in m['files']:
-              target=dest/row['path'];target.parent.mkdir(parents=True,exist_ok=True)
-              target.write_bytes(Path(row['path']).read_bytes())
-          assert {p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file()}==paths
-          for row in m['files']:
-              data=(dest/row['path']).read_bytes()
-              assert len(data)==row['bytes'] and sha(data)==row['sha256']
-          print(json.dumps({'scope':'countdown-only','game':'v690','files':50,'legacy_sha256':'1e9a3ba97e8a2cfb7ae27a1e28612f36c8427ce7a8c712ab57cceeaea63cede5'}))
+              data=(dest/row['path']).read_bytes();assert len(data)==row['bytes'] and sha(data)==row['sha256']
+          print(json.dumps({'files':len(names),'bytes':total,'manifest_sha256':'b8d613b901114676d15bf892765dec8eeee001a822787d7a9e7187d8dcf427e4'}))
       - name: Install checksum-pinned official uploader
         run: |
           curl --fail --location --proto '=https' --tlsv1.2 --retry 3 https://broth.itch.zone/butler/linux-amd64/15.32.0/archive/default -o "$RUNNER_TEMP/butler.zip"
@@ -75,9 +62,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/butler"
           unzip -q "$RUNNER_TEMP/butler.zip" -d "$RUNNER_TEMP/butler"
           chmod +x "$RUNNER_TEMP/butler/butler"
-      - name: Publish approved countdown only and preserve v690 trial
+      - name: Publish only this approved exact bundle
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
           test -n "$BUTLER_API_KEY"
-          "$RUNNER_TEMP/butler/butler" push _site patty60723/amako-private-demo:html5 --userversion v690-countdown1044
+          "$RUNNER_TEMP/butler/butler" push _site patty60723/amako-private-demo:html5 --userversion v1046
