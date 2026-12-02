@@ -1,0 +1,185 @@
+name: Candidate finite Pages payload
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2dad154e12875a85630f3bdc924eb7fe18f12deb
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /index.html
+            /.nojekyll
+            /robots.txt
+            /candidate-review-v729/
+            /candidate-review-v1039/
+            /candidate-review-v1046/
+            /candidate-review-v1003/index.html
+            /candidate-review-v1011/index.html
+            /candidate-review-v1013/index.html
+            /candidate-review-v1017/index.html
+            /candidate-review-v1021/index.html
+            /candidate-review-v1023/index.html
+            /candidate-review-v1025/index.html
+            /candidate-review-v1027/index.html
+            /candidate-review-v1035/index.html
+            /candidate-review-v803/index.html
+            /candidate-review-v804/index.html
+            /candidate-review-v810/index.html
+            /candidate-review-v816/index.html
+            /candidate-review-v818/index.html
+            /candidate-review-v828/index.html
+            /candidate-review-v832/index.html
+            /candidate-review-v838/index.html
+            /candidate-review-v849/index.html
+            /candidate-review-v863/index.html
+            /candidate-review-v864/index.html
+            /candidate-review-v865/index.html
+            /candidate-review-v876/index.html
+            /candidate-review-v881/index.html
+            /candidate-review-v884/index.html
+            /candidate-review-v888/index.html
+            /candidate-review-v896/index.html
+            /candidate-review-v903/index.html
+            /candidate-review-v907/index.html
+            /candidate-review-v915/index.html
+            /candidate-review-v917/index.html
+            /candidate-review-v925/index.html
+            /candidate-review-v945/index.html
+            /candidate-review-v967/index.html
+            /candidate-review-v998/index.html
+      - uses: actions/configure-pages@v5
+      - name: Stage only active runtime and genuine redirect entries
+        env:
+          PAYLOAD: ${{ runner.temp }}/amako-pages-v1047
+          PAYLOAD_REPORT: ${{ runner.temp }}/amako-pages-v1047.json
+        run: |
+          python - "$GITHUB_WORKSPACE" "$PAYLOAD" "$PAYLOAD_REPORT" <<'PY'
+          """Copy only approved active Pages deliverables into a fresh staging directory."""
+          import argparse
+          import hashlib
+          from html.parser import HTMLParser
+          import json
+          from pathlib import Path, PurePosixPath
+          import shutil
+          from urllib.parse import urljoin, urlparse, unquote
+          
+          FULL = ('candidate-review-v729', 'candidate-review-v1039', 'candidate-review-v1046')
+          ROOT_FILES = ('index.html', '.nojekyll', 'robots.txt')
+          LIMIT = 900_000_000
+          CHECKOUT_COMMIT = '2dad154e12875a85630f3bdc924eb7fe18f12deb'
+          
+          class Refresh(HTMLParser):
+              target = None
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag.lower() == 'meta' and attrs.get('http-equiv', '').lower() == 'refresh':
+                      content = attrs.get('content', '')
+                      for part in content.split(';'):
+                          if part.strip().lower().startswith('url='):
+                              self.target = part.strip()[4:].strip().strip('\"\'')
+          
+          def redirect(path):
+              if path.stat().st_size > 4096:
+                  return None
+              parser = Refresh()
+              parser.feed(path.read_text(encoding='utf-8-sig'))
+              return parser.target
+          
+          def resolved_target(relative, target):
+              url = urlparse(urljoin('https://qa.invalid/amako-game/' + relative, target))
+              if url.netloc != 'qa.invalid' or not url.path.startswith('/amako-game/'):
+                  raise ValueError('Unexpected external/outside redirect: ' + target)
+              result = unquote(url.path[len('/amako-game/'):])
+              if result.endswith('/'): result += 'index.html'
+              if '..' in PurePosixPath(result).parts: raise ValueError('Unsafe target')
+              return result
+          
+          def plan(site):
+              selected = set(ROOT_FILES)
+              for folder in FULL:
+                  if not (site / folder / 'index.html').is_file():
+                      raise ValueError('Missing required complete runtime: ' + folder)
+                  selected.update(p.relative_to(site).as_posix() for p in (site / folder).rglob('*') if p.is_file())
+              redirects = {}
+              for path in site.glob('*/index.html'):
+                  target = redirect(path)
+                  if target is not None:
+                      relative = path.relative_to(site).as_posix()
+                      redirects[relative] = resolved_target(relative, target)
+              def supported(path, seen=None):
+                  if path in selected: return True
+                  seen = set() if seen is None else seen
+                  if path in seen or path not in redirects: return False
+                  return supported(redirects[path], seen.union({path}))
+              kept = {path: target for path, target in redirects.items() if supported(path)}
+              selected.update(kept)
+              root_target = redirect(site / 'index.html')
+              if not root_target or resolved_target('index.html', root_target) not in selected:
+                  raise ValueError('Root target is not in the finite payload')
+              files = []
+              for relative in sorted(selected):
+                  source = site / relative
+                  if not source.is_file() or source.is_symlink():
+                      raise ValueError('Missing or linked payload file: ' + relative)
+                  files.append({'path': relative, 'bytes': source.stat().st_size,
+                                'sha256': hashlib.sha256(source.read_bytes()).hexdigest()})
+              total = sum(item['bytes'] for item in files)
+              # Pessimistic per-file padding/header allowance; runner uploader adds tar.
+              tar_estimate = total + len(files) * 2048 + 10240
+              if tar_estimate >= LIMIT: raise ValueError('Finite payload exceeds safe 900MB bound')
+              return {'full_directories': FULL, 'root_files': ROOT_FILES, 'redirects': kept,
+                      'excluded_redirects': {p:t for p,t in redirects.items() if p not in kept},
+                      'root_target': root_target, 'files': files, 'file_count': len(files),
+                      'bytes': total, 'tar_upper_estimate_bytes': tar_estimate, 'safe_limit_bytes': LIMIT}
+          
+          def prepare(site, output):
+              report = plan(site)
+              if output.exists(): raise FileExistsError('Refusing to overwrite staging: ' + str(output))
+              output.mkdir(parents=True)
+              for item in report['files']:
+                  dest = output / item['path']
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copyfile(site / item['path'], dest)
+                  if hashlib.sha256(dest.read_bytes()).hexdigest() != item['sha256']:
+                      raise IOError('Readback mismatch: ' + item['path'])
+              report['staging'] = str(output)
+              report['readback_verified'] = True
+              return report
+          
+          import sys
+          site, out, report = map(Path, sys.argv[1:])
+          result = prepare(site, out)
+          expected = [{'path': '.nojekyll', 'bytes': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, {'path': 'candidate-review-v1003/index.html', 'bytes': 207, 'sha256': '9b7c4879f9c2448a1562109b0ad4b1e0142cb70db6b6988436a2d707fc340c37'}, {'path': 'candidate-review-v1011/index.html', 'bytes': 207, 'sha256': '735df64d0165f9b4b5ab80e10470fddc62e5d5063f2ab5dcddbf3b271fbfd682'}, {'path': 'candidate-review-v1013/index.html', 'bytes': 207, 'sha256': '27153db33bddc3695c7c7371bb888fb95ed458d075d9b476519b76970fa380b4'}, {'path': 'candidate-review-v1017/index.html', 'bytes': 207, 'sha256': '6511910f1a6ebfb423878b0348ab94ed3ca0ade15202fae71a990a399847d775'}, {'path': 'candidate-review-v1021/index.html', 'bytes': 207, 'sha256': '3a7830a74478eb98f52411e011e55bc4aa450a124e20e4856710caf7e4737e5b'}, {'path': 'candidate-review-v1023/index.html', 'bytes': 207, 'sha256': 'a9f4f7fb37ccbca102b32c48739ad71664ecde9e66a876d83c6fb2a51a63ca70'}, {'path': 'candidate-review-v1025/index.html', 'bytes': 207, 'sha256': '00e4306d05661ed9905e6bf6dc96de3e6928c783db181466a3cbfa1baeba7dab'}, {'path': 'candidate-review-v1027/index.html', 'bytes': 207, 'sha256': '051621113f0c598f96f045db690fac8296afc1fc083ef437a7925a8d22ee72b2'}, {'path': 'candidate-review-v1035/index.html', 'bytes': 207, 'sha256': '282ec167f570969d5fb97c515d50d9a43b622767782b3350efc9edb2ea60f84c'}, {'path': 'candidate-review-v1039/OFL-NotoSansJP.txt', 'bytes': 4388, 'sha256': '1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9'}, {'path': 'candidate-review-v1039/OFL-NotoSansTC.txt', 'bytes': 4388, 'sha256': '1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9'}, {'path': 'candidate-review-v1039/index.audio.position.worklet.js', 'bytes': 2973, 'sha256': 'be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8'}, {'path': 'candidate-review-v1039/index.audio.worklet.js', 'bytes': 7298, 'sha256': '5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3'}, {'path': 'candidate-review-v1039/index.html', 'bytes': 63958, 'sha256': '137774f4f89181a35e836eb17eea55899a25375a8372413ded097d574787e895'}, {'path': 'candidate-review-v1039/index.js', 'bytes': 279815, 'sha256': '33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba'}, {'path': 'candidate-review-v1039/index.pck', 'bytes': 104406812, 'sha256': '4c938b5743a94f756ff3e9b1319b9e67bf9ad045501889ddf1e65ddc1513cb28'}, {'path': 'candidate-review-v1039/index.png', 'bytes': 21443, 'sha256': '3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e'}, {'path': 'candidate-review-v1039/index.wasm', 'bytes': 39514754, 'sha256': 'fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0'}, {'path': 'candidate-review-v1039/media/NotoSansTC-Regular.ttf', 'bytes': 11941968, 'sha256': '864727d210d54f2537bbe23b3a839436c3992af72de9322af5270897246bd44f'}, {'path': 'candidate-review-v1039/media/bag-watercolor-v01.png', 'bytes': 1365916, 'sha256': 'b4957830e9e7458ce4b523c55262cfbce0f5bbdee9c131960a7d1f5df5d611eb'}, {'path': 'candidate-review-v1039/media/bookshelf-photo-v985.jpg', 'bytes': 463999, 'sha256': '7d1d7289ba62d912ce07b63c1e5ea633d9c9132657c3b0e56c62f17353353f8e'}, {'path': 'candidate-review-v1039/media/connect-preview-jp-v866.ttf', 'bytes': 5396, 'sha256': '3672ddabdd9c336f4f81bcef4a7a56294203250640103d512c0be832df5a5fad'}, {'path': 'candidate-review-v1039/media/connect-preview-v866.ttf', 'bytes': 681752, 'sha256': '29de2914be9946225fc48aaa8bd4de91b3d7c7ffb91a1e00bb2553e9c92c3333'}, {'path': 'candidate-review-v1039/media/hero-umbrella-inventory-v01.png', 'bytes': 773400, 'sha256': '23b4f1a087548d158d62222e05143404713fde0ff593b0bcda268016e1cdfb53'}, {'path': 'candidate-review-v1039/media/reply-side-cg-v01.png', 'bytes': 2541268, 'sha256': '75ec55f17e444fc2b66ec51c822af343ef2522d427d1433e7f259243b1992df4'}, {'path': 'candidate-review-v1039/media/settings-watercolor-v02.png', 'bytes': 1563172, 'sha256': 'eda336a27db6e0031dcbc2da9d17b8572f1ac66efdbfc0585fdc7cc090b3f881'}, {'path': 'candidate-review-v1039/media/title-completed-sketch-v1019.png', 'bytes': 2411512, 'sha256': '48f59bc5cc15e65b62d1739fcf43c1e18bc47a45d4c282d4f3631e001be8e944'}, {'path': 'candidate-review-v1039/media/title-scene-v01.png', 'bytes': 2870881, 'sha256': 'b53f2fee69df63d534916db7ce0fdf13b915363ab734c40573f9f7330491483d'}, {'path': 'candidate-review-v1039/runtime-manifest.json', 'bytes': 3412, 'sha256': '45c0337fd7ea65295ab87012dfad3d6bbbf2d325d70029f5e1282582461304ec'}, {'path': 'candidate-review-v1046/OFL-NotoSansJP.txt', 'bytes': 4388, 'sha256': '1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9'}, {'path': 'candidate-review-v1046/OFL-NotoSansTC.txt', 'bytes': 4388, 'sha256': '1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9'}, {'path': 'candidate-review-v1046/index.audio.position.worklet.js', 'bytes': 2973, 'sha256': 'be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8'}, {'path': 'candidate-review-v1046/index.audio.worklet.js', 'bytes': 7298, 'sha256': '5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3'}, {'path': 'candidate-review-v1046/index.html', 'bytes': 63958, 'sha256': '8aeb02f9444f2d17c10d8190332cc542c1147047ab0eb634970023fe9e6e51d1'}, {'path': 'candidate-review-v1046/index.js', 'bytes': 279815, 'sha256': '33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba'}, {'path': 'candidate-review-v1046/index.pck', 'bytes': 104406860, 'sha256': '4141fa8a3291dde77991ea3736d33b2cc68a20e6ce86bee82a20f684851011a2'}, {'path': 'candidate-review-v1046/index.png', 'bytes': 21443, 'sha256': '3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e'}, {'path': 'candidate-review-v1046/index.wasm', 'bytes': 39514754, 'sha256': 'fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0'}, {'path': 'candidate-review-v1046/media/NotoSansTC-Regular.ttf', 'bytes': 11941968, 'sha256': '864727d210d54f2537bbe23b3a839436c3992af72de9322af5270897246bd44f'}, {'path': 'candidate-review-v1046/media/bag-watercolor-v01.png', 'bytes': 1365916, 'sha256': 'b4957830e9e7458ce4b523c55262cfbce0f5bbdee9c131960a7d1f5df5d611eb'}, {'path': 'candidate-review-v1046/media/bookshelf-photo-v985.jpg', 'bytes': 463999, 'sha256': '7d1d7289ba62d912ce07b63c1e5ea633d9c9132657c3b0e56c62f17353353f8e'}, {'path': 'candidate-review-v1046/media/connect-preview-jp-v866.ttf', 'bytes': 5396, 'sha256': '3672ddabdd9c336f4f81bcef4a7a56294203250640103d512c0be832df5a5fad'}, {'path': 'candidate-review-v1046/media/connect-preview-v866.ttf', 'bytes': 681752, 'sha256': '29de2914be9946225fc48aaa8bd4de91b3d7c7ffb91a1e00bb2553e9c92c3333'}, {'path': 'candidate-review-v1046/media/hero-umbrella-inventory-v01.png', 'bytes': 773400, 'sha256': '23b4f1a087548d158d62222e05143404713fde0ff593b0bcda268016e1cdfb53'}, {'path': 'candidate-review-v1046/media/reply-side-cg-v01.png', 'bytes': 2541268, 'sha256': '75ec55f17e444fc2b66ec51c822af343ef2522d427d1433e7f259243b1992df4'}, {'path': 'candidate-review-v1046/media/settings-watercolor-v02.png', 'bytes': 1563172, 'sha256': 'eda336a27db6e0031dcbc2da9d17b8572f1ac66efdbfc0585fdc7cc090b3f881'}, {'path': 'candidate-review-v1046/media/title-completed-sketch-v1019.png', 'bytes': 2411512, 'sha256': '48f59bc5cc15e65b62d1739fcf43c1e18bc47a45d4c282d4f3631e001be8e944'}, {'path': 'candidate-review-v1046/media/title-scene-v01.png', 'bytes': 2870881, 'sha256': 'b53f2fee69df63d534916db7ce0fdf13b915363ab734c40573f9f7330491483d'}, {'path': 'candidate-review-v1046/runtime-manifest.json', 'bytes': 3335, 'sha256': '520af4c4b21672e55e9106ca582f12aeb6baa3023a3c9e7354d32e655122476b'}, {'path': 'candidate-review-v729/OFL-NotoSansJP.txt', 'bytes': 4388, 'sha256': '1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9'}, {'path': 'candidate-review-v729/OFL-NotoSansTC.txt', 'bytes': 4388, 'sha256': '1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9'}, {'path': 'candidate-review-v729/development-entry-v731.js', 'bytes': 7429, 'sha256': '35de0c8cb3d2dd9b6905b018463849f8f9c3bf0fa6a17f12bd11f568027dbb10'}, {'path': 'candidate-review-v729/index.audio.position.worklet.js', 'bytes': 2973, 'sha256': 'be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8'}, {'path': 'candidate-review-v729/index.audio.worklet.js', 'bytes': 7298, 'sha256': '5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3'}, {'path': 'candidate-review-v729/index.html', 'bytes': 8701, 'sha256': 'ded5130b4cc0cc556c341f0e7fb4014071a0c70cb810551f9a2583a2528400f3'}, {'path': 'candidate-review-v729/index.js', 'bytes': 279815, 'sha256': '33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba'}, {'path': 'candidate-review-v729/index.pck', 'bytes': 69416196, 'sha256': 'b682f794a0b57c9ac80db108cfd5b48f3dea88b6828c26f82caee001b574b3c5'}, {'path': 'candidate-review-v729/index.png', 'bytes': 21443, 'sha256': '3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e'}, {'path': 'candidate-review-v729/index.wasm', 'bytes': 39514754, 'sha256': 'fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0'}, {'path': 'candidate-review-v729/media/NotoSansTC-Regular.ttf', 'bytes': 584952, 'sha256': 'b5010c8b3920ed614cba262a7b3871b1a4cb6cafe562b432b9118ba612057639'}, {'path': 'candidate-review-v729/media/bag-watercolor-v01.png', 'bytes': 1365916, 'sha256': 'b4957830e9e7458ce4b523c55262cfbce0f5bbdee9c131960a7d1f5df5d611eb'}, {'path': 'candidate-review-v729/media/hero-umbrella-inventory-v01.png', 'bytes': 773400, 'sha256': '23b4f1a087548d158d62222e05143404713fde0ff593b0bcda268016e1cdfb53'}, {'path': 'candidate-review-v729/media/reply-side-cg-v01.png', 'bytes': 2541268, 'sha256': '75ec55f17e444fc2b66ec51c822af343ef2522d427d1433e7f259243b1992df4'}, {'path': 'candidate-review-v729/media/settings-watercolor-v02.png', 'bytes': 1563172, 'sha256': 'eda336a27db6e0031dcbc2da9d17b8572f1ac66efdbfc0585fdc7cc090b3f881'}, {'path': 'candidate-review-v729/media/title-scene-v01.png', 'bytes': 2870881, 'sha256': 'b53f2fee69df63d534916db7ce0fdf13b915363ab734c40573f9f7330491483d'}, {'path': 'candidate-review-v729/runtime-manifest.json', 'bytes': 5127, 'sha256': '6915cd64e91b076261dae06154a04cff508647194e759f2af92aa01d31b5eb35'}, {'path': 'candidate-review-v803/index.html', 'bytes': 459, 'sha256': 'ad28b1b18089b7a297a5e7224962ad1fd371b4a717c3c25a0dff417ff8c5332d'}, {'path': 'candidate-review-v804/index.html', 'bytes': 480, 'sha256': 'a33d745569c669d26fa5d5a54faac9c128e05762b25c7da3d43a57bdfc8f3236'}, {'path': 'candidate-review-v810/index.html', 'bytes': 210, 'sha256': '468d1f1aac5e85db5325c247d4ebc622dc90137963785dd7750f0496d3b76f37'}, {'path': 'candidate-review-v816/index.html', 'bytes': 206, 'sha256': 'cd1f163d6b386a3886e72f720d98072aa22d7cbe3ffd46f80731080520756645'}, {'path': 'candidate-review-v818/index.html', 'bytes': 205, 'sha256': 'd0a408cb5e9c4c008ad4714aea86ad8f724c21beb571b67f16a0c932778e6772'}, {'path': 'candidate-review-v828/index.html', 'bytes': 205, 'sha256': '64d3690166d15e8ed4c16c71a0195cdfc4a5f7815fffb6bec8b216f075f4c8ad'}, {'path': 'candidate-review-v832/index.html', 'bytes': 205, 'sha256': '68d6053e1c9c6e3bc3abff947865f64ba11aea2fc8db04638771b9d3dc1401a9'}, {'path': 'candidate-review-v838/index.html', 'bytes': 205, 'sha256': '8876bb7717c4dcc03f67924b76da00c98d203aab8c6ed37c3b56278b2785fabd'}, {'path': 'candidate-review-v849/index.html', 'bytes': 205, 'sha256': '64f5d36998e62fed2ec87c235e084737fd95ddaabab421b4bb674cff47bb1e95'}, {'path': 'candidate-review-v863/index.html', 'bytes': 205, 'sha256': '93745b289c07d8d3493adfd7e545a6c862020b8b3514c0af4452b8b22391a277'}, {'path': 'candidate-review-v864/index.html', 'bytes': 205, 'sha256': 'aa6e7fbafc5a2d074b30e628932d4f2c7b6b94b6b2aefd13541705a636525612'}, {'path': 'candidate-review-v865/index.html', 'bytes': 205, 'sha256': '67d543a2a5426a3ca60a64fe09724945d822ddb634773f5904e7d230fdb294b8'}, {'path': 'candidate-review-v876/index.html', 'bytes': 205, 'sha256': '988736e58a77d360db39ef6fed246ffe7122ce5cd7def6f01d640bcf759df266'}, {'path': 'candidate-review-v881/index.html', 'bytes': 205, 'sha256': 'c73e1f1aeef26767f3c367869df7e3f3f450e4cce9b32e42fb9cdb631866905f'}, {'path': 'candidate-review-v884/index.html', 'bytes': 205, 'sha256': 'c80a78147c0bd973b5f4e9c536343a89d2621f09a53487d4b129b16523c2dfc0'}, {'path': 'candidate-review-v888/index.html', 'bytes': 205, 'sha256': '7508f3cf7cce7e3eff043dc6d3f2c20dbd08f40a53bc49774eab98e029503212'}, {'path': 'candidate-review-v896/index.html', 'bytes': 205, 'sha256': '5e424e8d653f218498c85c9b4bef575eca0190804a3235849d66acba52d2377b'}, {'path': 'candidate-review-v903/index.html', 'bytes': 205, 'sha256': '9be6d89ce4bac2d54bc2ec6892dfe866fad6096c30cc015911a8b883398e00e8'}, {'path': 'candidate-review-v907/index.html', 'bytes': 205, 'sha256': '2d58384c412ad3fddc5772c1b19ec0f37d6ae0835b45730a3c562ccdbbc1ce38'}, {'path': 'candidate-review-v915/index.html', 'bytes': 205, 'sha256': '4e41fc2d9a6be7e35a21a373ecbb46251a1b38cdd9817c9b5063cf8b3435a555'}, {'path': 'candidate-review-v917/index.html', 'bytes': 205, 'sha256': 'bac15bd3b80b2b4e4c3d2c17d91b37fec818910abe5890cfc493673f89698662'}, {'path': 'candidate-review-v925/index.html', 'bytes': 205, 'sha256': '382f74825cd9eab3f62f290fade3ab2da93f5d24812eb822f2cef42862a1250b'}, {'path': 'candidate-review-v945/index.html', 'bytes': 205, 'sha256': 'a3685b7595d463822ca6fef5670c1eb171193d184bad7f4f3d418b3ae99f15e4'}, {'path': 'candidate-review-v967/index.html', 'bytes': 205, 'sha256': '9841f3ecce5bbd22ff18f565cd64770a57685cda58029864f03b6f23ae78d141'}, {'path': 'candidate-review-v998/index.html', 'bytes': 207, 'sha256': 'e17f564fd05a3c1178a93e3218296443015ed57a821d629e756f310b8ab85f27'}, {'path': 'index.html', 'bytes': 347, 'sha256': '99db353572530d1574aad90bb6619b37dc719d025d5becaa8ca8f40f97cafbbe'}, {'path': 'robots.txt', 'bytes': 26, 'sha256': '331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1'}]
+          assert result["files"] == expected, "Pinned payload file list/size/SHA256 mismatch"
+          result["checkout_commit"] = CHECKOUT_COMMIT
+          report.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps({key: result[key] for key in ["file_count", "bytes", "tar_upper_estimate_bytes", "checkout_commit"]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: finite-payload-manifest-v1047
+          path: ${{ runner.temp }}/amako-pages-v1047.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/amako-pages-v1047
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy reviewed finite Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
