@@ -1,6 +1,6 @@
 {
   "version": "v1025",
-  "status": "Development candidate; Creator story/art experience review open",
+  "status": "Redirect to external-title-memory revision v1027; original engine/media retained",
   "boot_revision": "v949",
   "files": [
     {
@@ -15,8 +15,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 63958,
-      "sha256": "c7405ba01b4277bf766e087ae48295a2baee0b9c0ba0ccb9d53f860f0de70565"
+      "bytes": 207,
+      "sha256": "00e4306d05661ed9905e6bf6dc96de3e6928c783db181466a3cbfa1baeba7dab"
     },
     {
       "path": "index.js",
@@ -101,5 +101,6 @@
   ],
   "scope": "External title hairstyle only: girl keeps the established chin-length bob from cg02-girl-v09; both children still run right along the sidewalk. Original v1021 engine, gameplay, completion rules and other 18 runtime files unchanged.",
   "engine_version": "v1021",
-  "art_revision": "v1025"
+  "art_revision": "v1025",
+  "redirect_to": "../candidate-review-v1027/index.html"
 }
