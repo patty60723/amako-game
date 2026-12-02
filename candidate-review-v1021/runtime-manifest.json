@@ -1,6 +1,6 @@
 {
   "version": "v1021",
-  "status": "Development candidate; Creator story/art experience review open",
+  "status": "Redirect to external-title-art revision v1023; original engine/media retained",
   "boot_revision": "v949",
   "files": [
     {
@@ -15,8 +15,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 63958,
-      "sha256": "c7405ba01b4277bf766e087ae48295a2baee0b9c0ba0ccb9d53f860f0de70565"
+      "bytes": 207,
+      "sha256": "3a7830a74478eb98f52411e011e55bc4aa450a124e20e4856710caf7e4737e5b"
     },
     {
       "path": "index.js",
@@ -99,5 +99,6 @@
       "sha256": "b53f2fee69df63d534916db7ce0fdf13b915363ab734c40573f9f7330491483d"
     }
   ],
-  "scope": "Three consecutive third-chapter rain CGs use consistent adult anatomy. After genuine completed-story receipt the original title scene gains a softly blended graphite memory of two children running hand in hand; first-play title remains unchanged. Story, progression and existing controls are preserved."
+  "scope": "Three consecutive third-chapter rain CGs use consistent adult anatomy. After genuine completed-story receipt the original title scene gains a softly blended graphite memory of two children running hand in hand; first-play title remains unchanged. Story, progression and existing controls are preserved.",
+  "redirect_to": "../candidate-review-v1023/index.html"
 }
