@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   countdown:
-    if: github.repository == 'patty60723/amako-game' && github.ref == 'refs/heads/web-preview' && inputs.approval == 'COUNTDOWN-ONLY-V690-20261202-2000'
+    if: github.repository == 'patty60723/amako-game' && github.ref == 'refs/heads/web-preview' && inputs.approval == 'COUNTDOWN-ONLY-V690-20261202-2000-FIT1044'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -33,14 +33,14 @@ jobs:
           from pathlib import Path, PurePosixPath
           import hashlib,json,shutil,subprocess
           sha=lambda data:hashlib.sha256(data).hexdigest()
-          assert subprocess.check_output(['git','rev-parse','HEAD^']).decode().strip()=='383e15614ae56107f4a9e3e4823ead784cbb9a96'
+          assert subprocess.check_output(['git','rev-parse','HEAD^']).decode().strip()=='d5e376a7fca722f81327ac1814c0c1a67457b44c'
           assert subprocess.check_output(['git','rev-parse','--abbrev-ref','HEAD']).decode().strip() in ['HEAD','web-preview']
-          raw=Path('countdown-release-v1043.json').read_bytes()
-          assert sha(raw)=='1e171a6f205c586e62061c7444b6c79225657f80d3f073102f4b655e1117845c'
+          raw=Path('countdown-release-v1044.json').read_bytes()
+          assert sha(raw)=='d43e07b4bfca6ec79ecad1f2cfe7f6bc62a71f196bfd874ac328c05ca756f2b9'
           m=json.loads(raw)
-          assert m['schema']=='amako.countdown-only/v1043'
+          assert m['schema']=='amako.countdown-only/v1044'
           assert m['target']=='2026-12-02T20:00:00+08:00'
-          assert m['previous_runtime_commit']=='383e15614ae56107f4a9e3e4823ead784cbb9a96'
+          assert m['previous_runtime_commit']=='d5e376a7fca722f81327ac1814c0c1a67457b44c'
           assert m['old_served_root_sha256']=='1e9a3ba97e8a2cfb7ae27a1e28612f36c8427ce7a8c712ab57cceeaea63cede5'
           assert m['v690_pck_sha256']=='0fd8899ac2d4f1bb69c4086fc7d849182cfa328d77c0c8aef86519c62cf93011'
           assert len(m['files'])==50
@@ -80,4 +80,4 @@ jobs:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
           test -n "$BUTLER_API_KEY"
-          "$RUNNER_TEMP/butler/butler" push _site patty60723/amako-private-demo:html5 --userversion v690-countdown1043
+          "$RUNNER_TEMP/butler/butler" push _site patty60723/amako-private-demo:html5 --userversion v690-countdown1044

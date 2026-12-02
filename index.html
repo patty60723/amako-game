@@ -103,6 +103,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 main{width:min(100%,1120px);display:grid;grid-template-columns:1fr 480px;align-items:center;min-height:650px}.copy{grid-column:2;background:rgba(247,246,239,.93);padding:50px 42px 38px;border-top:2px solid #a4afb0;box-shadow:0 18px 65px #233b4514}h1{font-size:66px;letter-spacing:.25em;font-weight:400;margin:0 0 4px;line-height:1.4}.roman{font-size:12px;letter-spacing:.45em;margin:0 0 38px;color:#6a7b80}.lead{font-size:20px;letter-spacing:.07em;margin:0 0 22px}.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}.unit{text-align:center;border-left:1px solid #bac6c6}.unit:first-child{border-left:0}.number{font-size:42px;font-variant-numeric:tabular-nums;line-height:1.35;font-weight:400}.label{display:block;color:#65797d;font-size:13px;margin-top:3px}.date{font-size:14px;color:#65797d;margin:0 0 30px;line-height:1.8}.demo{display:block;text-align:center;background:#203d48;color:#f6f5ec;text-decoration:none;padding:14px 12px;min-height:52px;border:1px solid #203d48;font-size:18px;letter-spacing:.08em}.demo:hover{background:#315764}.demo:focus-visible{outline:3px solid #917447;outline-offset:4px}.note{font-size:13px;margin:12px 0 0;text-align:center;color:#62777b}.elapsed{font-size:25px;margin:20px 0 26px;line-height:1.7}.clock[hidden],.elapsed[hidden]{display:none}
 @media(max-width:700px){body{padding:24px 18px 55px;background-position:42% center}main{display:block;min-height:0;width:min(100%,440px)}.copy{padding:34px 25px 28px}h1{font-size:54px}.roman{margin-bottom:28px}.lead{font-size:18px}.clock{gap:6px}.number{font-size:35px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+@media(max-height:560px) and (min-width:480px){
+body{padding:16px;background-position:center}
+main{display:block;width:min(100%,760px);min-height:0}
+.copy{display:grid;grid-template-columns:160px minmax(0,1fr);column-gap:24px;row-gap:10px;padding:24px}
+h1{grid-column:1;grid-row:1;font-size:48px;line-height:1.2;margin:0}
+.roman{grid-column:1;grid-row:2;margin:0;font-size:11px;align-self:start}
+.lead{grid-column:2;grid-row:1;font-size:18px;margin:0;align-self:center}
+.clock{grid-column:2;grid-row:2;gap:6px;margin:0}
+.number{font-size:32px}.label{font-size:12px;margin-top:0}
+.date{grid-column:1;grid-row:3 / 5;font-size:12px;margin:0;align-self:center;line-height:1.9}
+.demo{grid-column:2;grid-row:3;font-size:17px;padding:12px;min-height:52px}
+.note{grid-column:2;grid-row:4;font-size:12px;margin:0;line-height:1.6}
+.elapsed{grid-column:2;grid-row:1 / 3;font-size:22px;margin:0;align-self:center;line-height:1.7}
+}
 </style></head><body><main><section class="copy" aria-label="正式版開放倒數"><h1>雨子</h1><p class="roman">AMAKO</p><p class="lead" id="lead">距離正式版開放還有</p><div class="clock" role="timer" aria-label="正式版開放倒數" aria-live="off"><div class="unit"><span class="number" id="days">00</span><span class="label">天</span></div><div class="unit"><span class="number" id="hours">00</span><span class="label">時</span></div><div class="unit"><span class="number" id="minutes">00</span><span class="label">分</span></div><div class="unit"><span class="number" id="seconds">00</span><span class="label">秒</span></div></div><p class="elapsed" hidden>預定開放時間已到<br>正式版準備中</p><p class="date"><time datetime="2026-12-02T20:00:00+08:00">2026 年 12 月 2 日　20:00</time><br>台灣時間 UTC+8</p><a class="demo" href="./demo-launch-v1043.html">先玩試玩版</a><p class="note">正式版開放前，試玩版仍可遊玩。</p></section></main><script>
 const target=Date.parse('2026-12-02T20:00:00+08:00');
 function update(){const remaining=Math.max(0,Math.ceil((target-Date.now())/1000));const values=[Math.floor(remaining/86400),Math.floor(remaining/3600)%24,Math.floor(remaining/60)%60,remaining%60];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,'0'));document.querySelector('.clock').hidden=remaining===0;document.querySelector('.elapsed').hidden=remaining!==0;document.getElementById('lead').hidden=remaining===0;}update();setInterval(update,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
