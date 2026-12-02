@@ -1,0 +1,2 @@
+# Preserve the exact reviewed self-contained countdown entry, including the embedded OFL text.
+/index.html -text

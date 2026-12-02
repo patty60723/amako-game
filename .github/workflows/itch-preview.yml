@@ -1,9 +1,9 @@
-name: Restore approved formal three-chapter release
+name: Publish approved countdown only with v690 trial
 on:
   workflow_dispatch:
     inputs:
       approval:
-        description: Explicit creator-approved restoration action
+        description: Explicit approved countdown-only publication
         required: true
         type: string
 permissions:
@@ -12,12 +12,12 @@ concurrency:
   group: amako-formal-release
   cancel-in-progress: false
 jobs:
-  restore:
-    if: github.repository == 'patty60723/amako-game' && github.ref == 'refs/heads/web-preview' && inputs.approval == 'RESTORE-V690-APPROVED-A-20261126'
+  countdown:
+    if: github.repository == 'patty60723/amako-game' && github.ref == 'refs/heads/web-preview' && inputs.approval == 'COUNTDOWN-ONLY-V690-20261202-2000'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - name: Check out restoration assets only
+      - name: Check out approved formal assets only
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -27,31 +27,47 @@ jobs:
             candidate-ch03-v364
             candidate-review-v690
             media
-      - name: Validate exact old assets and navigation-only wrapper
+      - name: Validate fixed countdown and exact approved v690 bundle
         shell: python
         run: |
-          from pathlib import Path
+          from pathlib import Path, PurePosixPath
           import hashlib,json,shutil,subprocess
-          sha=lambda b:hashlib.sha256(b).hexdigest()
-          assert subprocess.check_output(['git','rev-parse','HEAD^']).decode().strip()=='9a86acd18cee17f1b14f1720dec0d43889e83b2f'
-          raw=Path('formal-restoration-v723.json').read_bytes()
-          assert sha(raw)=='c13b31606cb39c50c6b16f75de917c0bea131e7fdb751fb2395ccfc327c7d36e'
-          m=json.loads(raw);assert m['schema']=='amako.formal-restoration/v723' and m['build']=='v690' and len(m['files'])==49
-          nav=Path('formal_rollback_navigation_v723.js').read_bytes();assert sha(nav)==m['navigation_script_sha256'] and b'</script' not in nav.lower()
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          assert subprocess.check_output(['git','rev-parse','HEAD^']).decode().strip()=='383e15614ae56107f4a9e3e4823ead784cbb9a96'
+          assert subprocess.check_output(['git','rev-parse','--abbrev-ref','HEAD']).decode().strip() in ['HEAD','web-preview']
+          raw=Path('countdown-release-v1043.json').read_bytes()
+          assert sha(raw)=='1e171a6f205c586e62061c7444b6c79225657f80d3f073102f4b655e1117845c'
+          m=json.loads(raw)
+          assert m['schema']=='amako.countdown-only/v1043'
+          assert m['target']=='2026-12-02T20:00:00+08:00'
+          assert m['previous_runtime_commit']=='383e15614ae56107f4a9e3e4823ead784cbb9a96'
+          assert m['old_served_root_sha256']=='1e9a3ba97e8a2cfb7ae27a1e28612f36c8427ce7a8c712ab57cceeaea63cede5'
+          assert m['v690_pck_sha256']=='0fd8899ac2d4f1bb69c4086fc7d849182cfa328d77c0c8aef86519c62cf93011'
+          assert len(m['files'])==50
+          paths=set()
+          for row in m['files']:
+              name=row['path'];p=PurePosixPath(name)
+              assert not p.is_absolute() and '..' not in p.parts and str(p)==name and '\\' not in name
+              assert name not in paths and not any(part.startswith('.') for part in p.parts if part!='.nojekyll')
+              assert p.parts[0] not in ['docs','source-text','assets','.github']
+              assert not any(part.startswith('candidate-') and part not in ['candidate-review-v690','candidate-ch03-v364'] for part in p.parts)
+              paths.add(name)
+              src=Path(name)
+              assert not any(Path(*src.parts[:i]).is_symlink() for i in range(1,len(src.parts)+1))
+              data=src.read_bytes()
+              assert len(data)==row['bytes'] and sha(data)==row['sha256'],name
+          assert sha(Path('demo-launch-v1043.html').read_bytes())=='1e9a3ba97e8a2cfb7ae27a1e28612f36c8427ce7a8c712ab57cceeaea63cede5'
+          assert sha(Path('candidate-review-v690/index.pck').read_bytes())=='0fd8899ac2d4f1bb69c4086fc7d849182cfa328d77c0c8aef86519c62cf93011'
+          assert json.loads(Path('preview-deployment.json').read_bytes())['review_prefix']=='candidate-review-v690'
           dest=Path('_site');assert not dest.exists();dest.mkdir()
           for row in m['files']:
-              p=Path(row['path']);assert not p.is_absolute() and '..' not in p.parts and 'v717' not in str(p)
-              data=p.read_bytes();assert len(data)==row['bytes'] and sha(data)==row['sha256']
-              if str(p)=='index.html':
-                  marker=b'<meta charset="utf-8">';guard=b'async function openLatest() {'
-                  assert data.count(marker)==1 and data.count(guard)==1
-                  data=data.replace(marker,marker+b'<script>'+nav+b'</script>',1).replace(guard,guard+b"\n    if (window.amakoFormalRollbackNavigationV723?.status === 'failed') return;",1)
-              assert sha(data)==row['served_sha256']
-              target=dest/p;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
-          assert {p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file()}=={r['path'] for r in m['files']}
-          assert sha((dest/'candidate-review-v690/index.pck').read_bytes())==m['pck_sha256']
-          assert json.loads((dest/'preview-deployment.json').read_bytes())['review_prefix']=='candidate-review-v690'
-          print(json.dumps({'restored':'v690','files':49,'root_sha256':m['served_root_sha256'],'navigation_only_compatibility':True}))
+              target=dest/row['path'];target.parent.mkdir(parents=True,exist_ok=True)
+              target.write_bytes(Path(row['path']).read_bytes())
+          assert {p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file()}==paths
+          for row in m['files']:
+              data=(dest/row['path']).read_bytes()
+              assert len(data)==row['bytes'] and sha(data)==row['sha256']
+          print(json.dumps({'scope':'countdown-only','game':'v690','files':50,'legacy_sha256':'1e9a3ba97e8a2cfb7ae27a1e28612f36c8427ce7a8c712ab57cceeaea63cede5'}))
       - name: Install checksum-pinned official uploader
         run: |
           curl --fail --location --proto '=https' --tlsv1.2 --retry 3 https://broth.itch.zone/butler/linux-amd64/15.32.0/archive/default -o "$RUNNER_TEMP/butler.zip"
@@ -59,9 +75,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/butler"
           unzip -q "$RUNNER_TEMP/butler.zip" -d "$RUNNER_TEMP/butler"
           chmod +x "$RUNNER_TEMP/butler/butler"
-      - name: Restore approved three-chapter formal content
+      - name: Publish approved countdown only and preserve v690 trial
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
           test -n "$BUTLER_API_KEY"
-          "$RUNNER_TEMP/butler/butler" push _site patty60723/amako-private-demo:html5 --userversion v690-restore-nav723
+          "$RUNNER_TEMP/butler/butler" push _site patty60723/amako-private-demo:html5 --userversion v690-countdown1043
