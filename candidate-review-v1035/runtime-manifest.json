@@ -1,7 +1,6 @@
 {
   "version": "v1035",
-  "status": "Development candidate; Creator story/art experience review open",
-  "boot_revision": "v949",
+  "status": "Redirect to latest development candidate; original1035 engine/media retained",
   "files": [
     {
       "path": "index.audio.position.worklet.js",
@@ -15,8 +14,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 63958,
-      "sha256": "c7405ba01b4277bf766e087ae48295a2baee0b9c0ba0ccb9d53f860f0de70565"
+      "bytes": 207,
+      "sha256": "282ec167f570969d5fb97c515d50d9a43b622767782b3350efc9edb2ea60f84c"
     },
     {
       "path": "index.js",
@@ -101,5 +100,7 @@
   ],
   "scope": "Creator-approved1033 image exactly: clear street, softly blended pencil children, happy faces and thin short-bob tips. Original v1021 engine, gameplay, completion rules and other 18 runtime files unchanged.",
   "engine_version": "v1021",
-  "art_revision": "v1035"
+  "art_revision": "v1035",
+  "redirect_to": "../candidate-review-v1039/index.html",
+  "archived_boot_revision": "v949"
 }
