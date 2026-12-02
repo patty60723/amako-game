@@ -15,7 +15,7 @@ jobs:
   approved-formal:
     if: github.repository == 'patty60723/amako-game' && github.ref == 'refs/heads/web-preview' && inputs.approval == 'APPROVE-FULL4-V1046-FORMAL-ITCH-V1048'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - name: Check out only the prepared runtime
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -31,13 +31,13 @@ jobs:
           from pathlib import Path, PurePosixPath
           import hashlib,json,subprocess
           sha=lambda b:hashlib.sha256(b).hexdigest()
-          assert subprocess.check_output(['git','rev-parse','HEAD^']).decode().strip()=='099207dcbacb408fcccaf43583921e4a7cc95840'
+          assert subprocess.check_output(['git','rev-parse','HEAD^']).decode().strip()=='729093e21734fdb817430917f0e411bca91f04c0'
           raw=Path('formal-release-v1048.json').read_bytes()
-          assert sha(raw)=='b8d613b901114676d15bf892765dec8eeee001a822787d7a9e7187d8dcf427e4'
+          assert sha(raw)=='c23a324229801c032b25e17cd6edfcf34d96e56628507ef3447ff1fa5bde8cfe'
           m=json.loads(raw)
           assert m['schema']=='amako.formal-full4/v1048' and m['game_version']=='v1046'
           assert m['approval_token']=='APPROVE-FULL4-V1046-FORMAL-ITCH-V1048' and m['target']=='patty60723/amako-private-demo:html5'
-          assert m['previous_runtime_commit']=='099207dcbacb408fcccaf43583921e4a7cc95840' and len(m['files'])==21
+          assert m['previous_runtime_commit']=='729093e21734fdb817430917f0e411bca91f04c0' and len(m['files'])==21
           dest=Path('_site');assert not dest.exists();dest.mkdir()
           names=set();total=0
           for row in m['files']:
@@ -54,7 +54,7 @@ jobs:
           assert {p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file()}==names
           for row in m['files']:
               data=(dest/row['path']).read_bytes();assert len(data)==row['bytes'] and sha(data)==row['sha256']
-          print(json.dumps({'files':len(names),'bytes':total,'manifest_sha256':'b8d613b901114676d15bf892765dec8eeee001a822787d7a9e7187d8dcf427e4'}))
+          print(json.dumps({'files':len(names),'bytes':total,'manifest_sha256':'c23a324229801c032b25e17cd6edfcf34d96e56628507ef3447ff1fa5bde8cfe'}))
       - name: Install checksum-pinned official uploader
         run: |
           curl --fail --location --proto '=https' --tlsv1.2 --retry 3 https://broth.itch.zone/butler/linux-amd64/15.32.0/archive/default -o "$RUNNER_TEMP/butler.zip"
@@ -62,6 +62,19 @@ jobs:
           mkdir -p "$RUNNER_TEMP/butler"
           unzip -q "$RUNNER_TEMP/butler.zip" -d "$RUNNER_TEMP/butler"
           chmod +x "$RUNNER_TEMP/butler/butler"
+      - name: Wait for approved Taiwan release time
+        shell: python
+        run: |
+          import datetime,time,json
+          target=datetime.datetime(2026,12,2,12,0,tzinfo=datetime.timezone.utc)
+          assert json.load(open('formal-release-v1048.json'))['scheduled_utc']=='2026-12-02T12:00:00Z'
+          remaining=(target-datetime.datetime.now(datetime.timezone.utc)).total_seconds()
+          assert remaining<30*60, 'Refuse an unexpectedly early release run'
+          while remaining>0:
+              print('Approved upload waiting for 2026-12-02 20:00 Taiwan',flush=True)
+              time.sleep(min(30,remaining))
+              remaining=(target-datetime.datetime.now(datetime.timezone.utc)).total_seconds()
+          print('Scheduled opening reached; starting approved upload',flush=True)
       - name: Publish only this approved exact bundle
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}

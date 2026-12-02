@@ -3,7 +3,7 @@
   "game_version": "v1046",
   "approval_token": "APPROVE-FULL4-V1046-FORMAL-ITCH-V1048",
   "target": "patty60723/amako-private-demo:html5",
-  "previous_runtime_commit": "099207dcbacb408fcccaf43583921e4a7cc95840",
+  "previous_runtime_commit": "729093e21734fdb817430917f0e411bca91f04c0",
   "source_artifacts_sha256": "0ec6ce022aeb28bd1e458e5770e699df6d1951561ea28b77f5de16da90ee5006",
   "files": [
     {
@@ -111,5 +111,6 @@
       "bytes": 304,
       "sha256": "391e75505fafdd4306145678840b58c937593db3f2ca39cb99dea58ac3e3e0cc"
     }
-  ]
+  ],
+  "scheduled_utc": "2026-12-02T12:00:00Z"
 }
