@@ -1,7 +1,6 @@
 {
   "version": "v1017",
-  "status": "Development candidate; Creator story/art experience review open",
-  "boot_revision": "v949",
+  "status": "Redirect to latest development candidate; original1017 engine/media retained",
   "files": [
     {
       "path": "index.audio.position.worklet.js",
@@ -15,8 +14,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 63958,
-      "sha256": "20e0845e5a2584b4de821e0b9b20bb21824bfbaea0e7e05b8cad48ec01ecd9e6"
+      "bytes": 207,
+      "sha256": "6511910f1a6ebfb423878b0348ab94ed3ca0ade15202fae71a990a399847d775"
     },
     {
       "path": "index.js",
@@ -94,5 +93,7 @@
       "sha256": "b53f2fee69df63d534916db7ce0fdf13b915363ab734c40573f9f7330491483d"
     }
   ],
-  "scope": "Teacher phone handoff releases the private-message navigation lock; compatible repair resumes already-stuck original phone dialogue without skipping it. Teacher contact actions sit inside the received alumni message bubble. Original source, saves, comments and avatars are preserved."
+  "scope": "Teacher phone handoff releases the private-message navigation lock; compatible repair resumes already-stuck original phone dialogue without skipping it. Teacher contact actions sit inside the received alumni message bubble. Original source, saves, comments and avatars are preserved.",
+  "redirect_to": "../candidate-review-v1021/index.html",
+  "archived_boot_revision": "v949"
 }
